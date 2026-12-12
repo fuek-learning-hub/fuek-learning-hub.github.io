@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Course | Learning Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:#0d2a1a;background:#fbfaf6}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0b4d2a;border-bottom:3px solid #f2c230;color:#fff;min-height:70px}
+.menu{width:46px;height:46px;border-radius:14px;background:#ffffff1f;border:0;display:flex;align-items:center;justify-content:center;flex:0 0 46px}
+.logo{width:50px;height:50px;border-radius:50%;background:#fff;object-fit:contain;flex:0 0 50px}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font:700 24px/1.05 Georgia,'Times New Roman',serif;white-space:nowrap}
+.brand small{display:block;color:#f2c230;letter-spacing:.2em;font-weight:600;font-size:12px;margin-top:2px;white-space:nowrap}
+@media(max-width:620px){.banner .mega{display:none}.banner{min-height:96px}.banner h1{font-size:26px}}
+@media(max-width:440px){.top{gap:8px;padding:10px 10px}.menu{width:40px;height:40px;flex-basis:40px}.logo{width:42px;height:42px;flex-basis:42px}.brand b{font-size:19px}.brand small{font-size:10px;letter-spacing:.14em}.bell svg{width:26px;height:26px}.bell{width:34px}.avatar{width:40px;height:40px;flex-basis:40px}.avatar svg{width:28px;height:28px}}
+.bell{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:2px;right:0;background:#e53935;color:#fff;border-radius:50%;width:22px;height:22px;font:700 12px/22px Inter;text-align:center}
+.avatar{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 46px}
+.wrap{padding:18px 14px 36px;max-width:760px;margin:0 auto}
+.banner{position:relative;display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:18px;background:linear-gradient(110deg,#e4f2df 0%,#f3f9ec 55%,#e9f5e4 100%);overflow:hidden;min-height:112px}
+.banner .bi{width:70px;height:70px;flex:0 0 70px}
+.banner h1{margin:0;font:700 30px/1.1 Inter,system-ui,sans-serif;color:#0b4d2a}
+.banner p{margin:4px 0 0;color:#2a3d31;font-size:15px;line-height:1.35}
+.banner .mega{position:absolute;right:8px;bottom:0;width:120px;opacity:.95}
+.card{position:relative;margin-top:14px;background:#fff;border:1px solid #e7e4d8;border-radius:22px;padding:20px 18px 18px;box-shadow:0 1px 0 #efece2}
+.lbl{font:700 17px Inter,sans-serif;color:#0b4d2a;margin:14px 0 10px}
+.lbl span{font-weight:400;color:#0d2a1a}
+.lbl:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:620px){.chips{grid-template-columns:repeat(3,1fr)}}
+.chip{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:30px;border:1.5px solid #cfd6cf;background:#fff;font:600 16px/1.2 Inter,sans-serif;color:#0d2a1a;cursor:pointer;text-align:center;width:100%}
+.chip svg{flex:0 0 22px;width:22px;height:22px}
+.chip.on{background:#0b4d2a;border-color:#0b4d2a;color:#fff}
+.chip.on svg{stroke:#fff}
+.field{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;border:1.5px solid #cfd6cf;border-radius:18px;padding:0 14px;background:#fff}
+.field svg{flex:0 0 22px;width:22px;height:22px}
+.field input{flex:1;border:0;outline:0;background:transparent;font:500 16px Inter,sans-serif;color:#0d2a1a;padding:14px 0;min-width:0}
+.field input::placeholder{color:#6b7670}
+.field select{flex:1;border:0;outline:0;background:transparent;font:500 16px Inter,sans-serif;color:#6b7670;appearance:none;padding:14px 0;min-width:0}
+.field select.picked{color:#0d2a1a}
+.chev{flex:0 0 auto}
+.area{align-items:flex-start;padding-top:14px;min-height:150px;position:relative}
+.area textarea{flex:1;border:0;outline:0;resize:none;font:500 16px/1.4 Inter,sans-serif;min-height:110px;background:transparent;width:100%;padding:0;color:#0d2a1a}
+.area textarea::placeholder{color:#6b7670}
+.count{position:absolute;right:16px;bottom:12px;color:#6b7670;font-size:14px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:96px;border:2px dashed #0b4d2a;border-radius:18px;background:#f4faf2;color:#0b4d2a;font:600 16px/1.3 Inter,sans-serif;text-align:center;cursor:pointer;padding:14px}
+.drop .row{display:flex;align-items:center;gap:10px}
+.drop small{color:#5f6b63;font-weight:500;font-size:14px}
+.send{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:60px;margin-top:18px;border:0;border-radius:32px;background:#0b4d2a;color:#fff;font:700 20px Inter,sans-serif;cursor:pointer}
+.send svg{width:26px;height:26px}
+.foot{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 4px;color:#5f6b63;font-size:15px;text-align:center}
+.foot svg{flex:0 0 22px}
+.msg{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:15px;display:none}
+.ok{background:#e4f4e6;color:#0b4d2a}.bad{background:#fbe6e4;color:#8a1d1d}
+input[type=file]{display:none}
+</style></head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <img class="logo" src="../site/logo.png" alt="">
+  <div class="brand"><b>Learning Hub</b><small>FUE KONTAGORA</small></div>
+  
+  
+</header>
+<main class="wrap">
+  <section class="banner">
+    <svg class="bi" viewBox="0 0 72 72"><path d="M10 14h38a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-10 9v-9h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#0b4d2a"/><path d="M28 30h26a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-4v8l-9-8H28a5 5 0 0 1-5-5V35a5 5 0 0 1 5-5z" fill="#2e8b57"/><path d="M29 47l3-3 2 2 4-5" stroke="#fff" stroke-width="0"/><path d="M24 22l2.6 5.3 5.8.8-4.2 4.1 1 5.8L24 35.4l-5.2 2.6 1-5.8-4.2-4.1 5.8-.8z" fill="#fff"/></svg>
+    <div><h1>Request a Course</h1><p>Can't find your course? Tell us what<br>is missing and we will add it.</p></div>
+    <svg class="mega" viewBox="0 0 120 90"><path d="M22 36l58-22v56L22 52z" fill="#f2c230"/><rect x="6" y="36" width="18" height="16" rx="4" fill="#0b4d2a"/><path d="M34 56l12 24h10l-8-22" fill="#0b4d2a"/><path d="M96 10l4 9M104 8l1 10M110 18l-8 2" stroke="#0b4d2a" stroke-width="3" stroke-linecap="round"/><path d="M26 42h30" stroke="#0b4d2a" stroke-width="3" opacity=".4"/></svg>
+  </section>
+
+  <form class="card" id="f">
+    <div class="lbl">Course title</div>
+    <label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4d2a" stroke-width="2" stroke-linejoin="round"><path d="M2 5.5C4.5 4 7.5 4 11 5.5V20c-3.5-1.5-6.5-1.5-9-.2zM22 5.5C19.5 4 16.5 4 13 5.5V20c3.5-1.5 6.5-1.5 9-.2z"/></svg><input id="title" type="text" maxlength="120" placeholder="For example: Introduction to Genetics" autocomplete="off"></label>
+
+    <div class="lbl" style="margin-top:20px">Course code <span>(Optional)</span></div>
+    <label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4d2a" stroke-width="2" stroke-linecap="round"><path d="M5 9h14M5 15h14M9.5 4L8 20M16 4l-1.5 16"/></svg><input id="code" type="text" maxlength="30" placeholder="For example: BIO 201" autocomplete="off"></label>
+
+    <div class="lbl" style="margin-top:20px">Your department</div>
+    <label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4d2a" stroke-width="2" stroke-linejoin="round"><path d="M2 5.5C4.5 4 7.5 4 11 5.5V20c-3.5-1.5-6.5-1.5-9-.2zM22 5.5C19.5 4 16.5 4 13 5.5V20c3.5-1.5 6.5-1.5 9-.2z"/></svg><select id="dept"><option value="">Choose a department</option></select><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b4d2a" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></label>
+
+    <div class="lbl" style="margin-top:20px">Anything else? <span>(Optional)</span></div>
+    <label class="field area"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4d2a" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4.5-1 10-10-3.5-3.5-10 10z"/><path d="M14 6.5l3.5 3.5"/></svg><textarea id="msg" maxlength="500" placeholder="Level, semester, topics you need, or why you need it..."></textarea><span class="count"><span id="n">0</span>/500</span></label>
+
+    <button class="send" type="submit"><svg viewBox="0 0 24 24" fill="#fff"><path d="M2.5 11.2L21 3.5c.8-.3 1.5.5 1.2 1.3l-6.7 16.4c-.3.8-1.4.8-1.7 0l-2.4-6.6-6.6-2.4c-.8-.3-.8-1.4 0-1.7z"/></svg>Send Request</button>
+    <p class="msg" id="msg2"></p>
+    <p class="foot"><svg width="22" height="22" viewBox="0 0 24 24" fill="#6b7670"><circle cx="12" cy="12" r="10"/><path d="M12 10.5v6M12 7.2v.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Your request goes straight to the Learning Hub team.</p>
+  </form>
+</main>
+<script src="config.js"></script><script src="hub.js"></script>
+<script>
+(function(){
+  var ta=document.getElementById('msg'), dsel=document.getElementById('dept');
+  ta.oninput=function(){ document.getElementById('n').textContent=ta.value.length; };
+  dsel.onchange=function(){ dsel.classList.toggle('picked', !!dsel.value); };
+  function say(t,ok){ var m=document.getElementById('msg2'); m.textContent=t; m.className='msg '+(ok?'ok':'bad'); m.style.display='block'; }
+  var names={};
+  fetch('../courses/departments.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []})
+    .then(function(list){
+      var groups={}, order=[];
+      list.forEach(function(d){
+        names[d.id]=d.name;
+        var f=d.faculty||'Other';
+        if(!groups[f]){ var g=document.createElement('optgroup'); g.label=f; groups[f]=g; order.push(g); }
+        var o=document.createElement('option'); o.value=d.id; o.textContent=d.name; groups[f].appendChild(o);
+      });
+      order.forEach(function(g){ dsel.appendChild(g); });
+      if(!HUB.ready) return;
+      return HUB.requireLogin().then(function(u){ return u && HUB.profile(); }).then(function(p){
+        if(p && p.department){ dsel.value=p.department; dsel.classList.add('picked'); }
+      });
+    });
+  document.getElementById('f').onsubmit=function(e){
+    e.preventDefault();
+    var title=document.getElementById('title').value.trim(), code=document.getElementById('code').value.trim(), note=ta.value.trim();
+    if(!title) return say('Please type the course title.',false);
+    if(!dsel.value) return say('Please choose your department.',false);
+    if(!HUB.ready) return say('Requests are not connected yet.',false);
+    var text='Course requested: '+title+(code?'\nCourse code: '+code:'')+'\nDepartment: '+(names[dsel.value]||dsel.value)+(note?'\nNote: '+note:'');
+    HUB.ensureReady().then(function(c){
+      return c.auth.getUser().then(function(u){
+        var user=u.data.user;
+        if(!user){ location.href='login.html?next='+encodeURIComponent(location.pathname); return; }
+        return c.from('feedback').insert({ user_id:user.id, kind:'course_request', course_id:null, message:text, attachment_path:null }).then(function(r){
+          if(r.error) return say(r.error.message,false);
+          document.getElementById('title').value=''; document.getElementById('code').value=''; ta.value=''; document.getElementById('n').textContent='0';
+          say('Thank you. Your request has been sent. We will add the course when we can.',true);
+        });
+      });
+    }).catch(function(err){ say(err.message||'Could not send. Please try again.',false); });
+  };
+})();
+</script>
+</body></html>
