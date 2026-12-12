@@ -86,7 +86,7 @@ nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-conte
 
 @media(min-width:900px){.shelf{grid-template-columns:repeat(3,1fr)!important;max-width:1180px;gap:18px}}
 </style>
-<style>#dl .fh{color:#e8c96a;font:700 .7rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:18px 4px 6px}#dl .dn{display:block;flex:1;min-width:0;text-align:left}#dl small{display:block;color:#ffffffa6;font-weight:500;font-size:.72rem;line-height:1.3;margin-top:2px;white-space:normal}</style>
+<style>#dl .fh{color:#e8c96a;font:700 .7rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:18px 4px 6px}#dl .dn{display:block;flex:1;min-width:0;text-align:left}#dl small{display:block;color:#ffffffa6;font-weight:500;font-size:.72rem;line-height:1.3;margin-top:2px;white-space:normal}.rq{display:flex;align-items:center;gap:14px;margin:18px 0 8px;padding:16px 18px;border:2px dashed #1b4332;border-radius:18px;background:#fffdf6;color:#14221c;text-decoration:none}.rq .t{flex:1;min-width:0}.rq b{display:block;font:700 1.05rem Georgia,serif;color:#1b4332}.rq small{display:block;color:#5b6b62;margin-top:2px}.rq .go{background:#1b4332;color:#fff;border-radius:22px;padding:10px 16px;font:700 .9rem Inter,system-ui,sans-serif;white-space:nowrap}</style>
 </head>
 <body>
 <header><button id="mt" aria-label="Menu">&#9776;</button>
@@ -104,6 +104,7 @@ nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-conte
 <div class="eb">Learning hub</div><h2 id="ht">All <em>Courses</em></h2>
 <div class="fb" id="fb"><button data-m="all" class="on">All courses</button><button data-m="general">General</button><button data-m="dept">Departmental</button><span id="ct"></span></div>
 <div class="shelf" id="sf"></div>
+<a class="rq" href="account/request-course.html"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1b4332" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg><span class="t"><b>Can't find your course?</b><small>Tell us what is missing and we will add it.</small></span><span class="go">Request it</span></a>
 </main>
 <nav><a class="on" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
 <a href="tools/calculator.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg>Calc</a>
@@ -280,6 +281,7 @@ init();
       '<a href="mailto:fueklearninghub@gmail.com">Email<small>fueklearninghub@gmail.com</small></a>' +
     '</div>' +
     '<a class="lh-item" href="' + ROOT + 'tools/whitepaper.html">White paper</a>' +
+    '<a class="lh-item" href="' + ROOT + 'account/request-course.html">Request a course</a>' +
     '<a class="lh-item" href="' + ROOT + 'account/feedback.html">Feedback</a>' +
     '<a class="lh-item" id="lh-sign" href="' + ROOT + 'account/login.html">Sign in</a>';
   sb.appendChild(more);
