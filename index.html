@@ -328,5 +328,55 @@ init();
 })();
 
 </script>
+<script>
+/* Reply pop-up: a reply from the admin shows once; Close is locked for 10 seconds, then the reply is marked as seen and not shown again. */
+(function () {
+  if (!window.HUB || !HUB.ready) return;
+  var st = document.createElement('style');
+  st.textContent = '#rpv{position:fixed;inset:0;background:#000b;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px}' +
+    '#rpv .bx{background:#fff;border-radius:20px;max-width:440px;width:100%;max-height:88vh;overflow:auto;padding:22px;font-family:Inter,system-ui,Arial,sans-serif;color:#14221c}' +
+    '#rpv h3{font:800 1.35rem Georgia,serif;color:#1b4332;margin:0 0 4px}' +
+    '#rpv .mine{color:#5b6b62;font-size:.88rem;margin:8px 0 14px;padding-left:10px;border-left:3px solid #d8d2bf}' +
+    '#rpv .rep{background:#eef6ea;border:1px solid #c7e0bf;border-radius:14px;padding:14px;white-space:pre-wrap;line-height:1.55;font-size:1.02rem}' +
+    '#rpv button{display:block;width:100%;margin-top:16px;height:52px;border:0;border-radius:28px;background:#1b4332;color:#fff;font:700 1.05rem Inter,system-ui,Arial,sans-serif;cursor:pointer}' +
+    '#rpv button:disabled{background:#9db3a6;cursor:not-allowed}';
+  document.head.appendChild(st);
+
+  function show(list, i) {
+    var item = list[i];
+    var ov = document.createElement('div');
+    ov.id = 'rpv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var bx = document.createElement('div'); bx.className = 'bx';
+    var h = document.createElement('h3'); h.textContent = 'A reply from Learning Hub'; bx.appendChild(h);
+    var mine = document.createElement('div'); mine.className = 'mine';
+    var m = String(item.message || ''); mine.textContent = 'You wrote: ' + (m.length > 140 ? m.slice(0, 140) + '...' : m); bx.appendChild(mine);
+    var rep = document.createElement('div'); rep.className = 'rep'; rep.textContent = item.reply; bx.appendChild(rep);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.disabled = true; bx.appendChild(btn);
+    ov.appendChild(bx); document.body.appendChild(ov);
+    var left = 10;
+    btn.textContent = 'Please read (' + left + ')';
+    var t = setInterval(function () {
+      left--;
+      if (left > 0) { btn.textContent = 'Please read (' + left + ')'; return; }
+      clearInterval(t); btn.disabled = false; btn.textContent = 'Close';
+    }, 1000);
+    btn.onclick = function () {
+      if (btn.disabled) return;
+      btn.disabled = true;
+      HUB.client().rpc('mark_reply_read', { p_id: item.id }).then(function () {
+        ov.remove();
+        if (i + 1 < list.length) show(list, i + 1);
+      });
+    };
+  }
+
+  HUB.ensureReady().then(function () { return HUB.user(); }).then(function (u) {
+    if (!u) return;
+    return HUB.client().from('feedback').select('id,message,reply,replied_at').eq('user_id', u.id)
+      .not('reply', 'is', null).eq('reply_read', false).order('replied_at', { ascending: true })
+      .then(function (r) { var list = r.data || []; if (list.length) show(list, 0); });
+  });
+})();
+</script>
 </body>
 </html>
