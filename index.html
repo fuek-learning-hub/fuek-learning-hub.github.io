@@ -378,5 +378,75 @@ init();
   });
 })();
 </script>
+<script>
+/* Rate us: shown once, two days after sign-up, while the person is browsing. "Maybe later" asks again in a week. */
+(function () {
+  if (!window.HUB || !HUB.ready) return;
+  var KEY = 'hubRateLater', DAY = 86400000;
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  var st = document.createElement('style');
+  st.textContent = '#rtv{position:fixed;inset:0;background:#0009;z-index:1500;display:flex;align-items:center;justify-content:center;padding:18px}' +
+    '#rtv .bx{background:#fff;border-radius:22px;max-width:420px;width:100%;padding:24px;font-family:Inter,system-ui,Arial,sans-serif;color:#14221c;text-align:center}' +
+    '#rtv h3{font:800 1.4rem Georgia,serif;color:#1b4332;margin:0 0 6px}#rtv p{margin:0 0 14px;color:#5b6b62}' +
+    '#rtv .stars{display:flex;justify-content:center;gap:6px;margin:6px 0 14px}' +
+    '#rtv .stars button{background:none;border:0;padding:4px;cursor:pointer;line-height:0}' +
+    '#rtv .stars svg{fill:#e3e0d3;stroke:#e8c96a;stroke-width:1.6;transition:.15s}#rtv .stars svg.on{fill:#e8c96a}' +
+    '#rtv textarea{width:100%;box-sizing:border-box;min-height:80px;border:1px solid #d8d2bf;border-radius:12px;padding:10px;font:inherit;resize:vertical}' +
+    '#rtv .go{display:block;width:100%;margin-top:14px;height:50px;border:0;border-radius:26px;background:#1b4332;color:#fff;font:700 1.02rem Inter,system-ui,Arial,sans-serif;cursor:pointer}' +
+    '#rtv .go:disabled{background:#9db3a6;cursor:not-allowed}' +
+    '#rtv .later{display:block;width:100%;margin-top:8px;height:44px;border:0;background:none;color:#1b4332;font:600 .98rem Inter,system-ui,Arial,sans-serif;cursor:pointer}' +
+    '#rtv .err{color:#b3261e;font-weight:600;min-height:20px;margin-top:8px}';
+  document.head.appendChild(st);
+
+  function open(user) {
+    if (document.getElementById('rtv')) return;
+    var stars = 0;
+    var ov = document.createElement('div'); ov.id = 'rtv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var bx = document.createElement('div'); bx.className = 'bx';
+    bx.innerHTML = '<h3>Enjoying Learning Hub?</h3><p>Tap a star to rate us. It takes ten seconds.</p><div class="stars"></div>' +
+      '<textarea maxlength="1000" placeholder="Tell us more (optional)"></textarea><div class="err"></div>' +
+      '<button type="button" class="go" disabled>Submit</button><button type="button" class="later">Maybe later</button>';
+    ov.appendChild(bx); document.body.appendChild(ov);
+    var row = bx.querySelector('.stars'), go = bx.querySelector('.go'), err = bx.querySelector('.err'), ta = bx.querySelector('textarea');
+    var svgs = [];
+    for (var i = 1; i <= 5; i++) (function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', n + ' star' + (n > 1 ? 's' : ''));
+      b.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+      svgs.push(b.firstChild); row.appendChild(b);
+      b.onclick = function () { stars = n; svgs.forEach(function (sv, k) { sv.setAttribute('class', k < n ? 'on' : ''); }); go.disabled = false; };
+    })(i);
+    function close() { ov.remove(); }
+    bx.querySelector('.later').onclick = function () { set(String(Date.now() + 7 * DAY)); close(); };
+    go.onclick = function () {
+      go.disabled = true; err.textContent = '';
+      HUB.client().from('app_ratings').insert({ user_id: user.id, stars: stars, comment: ta.value.trim() || null }).then(function (r) {
+        if (r.error && r.error.code !== '23505') { go.disabled = false; err.textContent = 'Could not send. Please try again.'; return; }
+        set('done');
+        bx.innerHTML = '<h3>Thank you!</h3><p>Your rating helps us make Learning Hub better.</p>';
+        setTimeout(close, 1800);
+      });
+    };
+  }
+
+  setTimeout(function () { HUB.ensureReady().then(function () { return HUB.user(); }).then(function (u) {
+    if (!u) return;
+    var v = get();
+    if (v === 'done') return;
+    if (v && Number(v) > Date.now()) return;
+    if (Date.now() - new Date(u.created_at).getTime() < 2 * DAY) return;
+    return HUB.client().from('app_ratings').select('user_id').eq('user_id', u.id).then(function (r) {
+      if (r.error) return;
+      if ((r.data || []).length) { set('done'); return; }
+      var tries = 0;
+      (function wait() {
+        if (document.getElementById('rpv') && tries++ < 12) return setTimeout(wait, 10000);
+        open(u);
+      })();
+    });
+  }); }, 25000);
+})();
+</script>
 </body>
 </html>
