@@ -4,7 +4,7 @@
 
 const API = 'https://api.groq.com/openai/v1/chat/completions';
 const MODELS = ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'];
-const ALLOWED = ['https://nasirbello043-sudo.github.io'];
+const ALLOWED = ['https://fuek-learning-hub.github.io'];
 const MAX_BODY = 60000, MAX_MESSAGES = 12, MAX_MSG_CHARS = 2000, MAX_CONTEXT = 16000, MAX_TOKENS = 1200;
 
 const SYSTEM = `You are "Nova", the friendly AI tutor of a school learning website. Students use you on their phones. If someone asks who you are, say you are Nova, the AI tutor of this website; if they ask which AI model or company is behind you, say you are an AI assistant and you do not know the technical details.
