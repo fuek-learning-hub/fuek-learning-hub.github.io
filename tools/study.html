@@ -248,6 +248,7 @@ function buildContext(question, focus) {
   lines.push('Website: ' + (site.name || 'Learning Hub') + (site.school ? ' of ' + site.school : '') + (site.tagline ? ' (' + site.tagline + ')' : ''));
   lines.push('Departments: ' + ((K.departments || []).map(function (d) { return d.name; }).join(', ') || 'none listed') + '. Courses: ' + K.courses.length + '. Lessons ready: ' + totalReady + '.');
   lines.push(GUIDE);
+  var db0 = deptBlock(q); if (db0) lines.push(db0);
   var cs = focus ? K.courses.filter(function (c) { return c.id === focus; }) : K.courses;
   lines.push('');
   lines.push('COURSE CATALOG (id | title | departments | lessons ready of total)' + (focus ? ' - the student chose to study only from this course' : ''));
@@ -419,21 +420,27 @@ function allDepts() {
   });
   return out;
 }
-function deptFor(q) {
-  var lq = (' ' + q.toLowerCase() + ' ').replace(/[^a-z0-9]+/g, ' ');
-  var depts = allDepts();
-  if (/ computer | cs | software | programming /.test(lq)) { var cs = depts.filter(function (d) { return d.id === 'computer-science'; })[0]; if (cs) return cs; }
-  var hit = null;
+var DEPT_ALIAS = { maths: 'mathematics', math: 'mathematics', mathematic: 'mathematics', cs: 'computer-science', computer: 'computer-science', computers: 'computer-science', computing: 'computer-science', physic: 'physics', biological: 'biology', chemical: 'chemistry' };
+function deptsFor(q) {
+  var lq = ' ' + q.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+  if (!/ (course|courses|department|departments|dept|subject|subjects|forward|list|send|show|all|school|everything) /.test(lq)) return [];
+  var depts = allDepts(), found = [];
+  function add(d) { if (d && d.id !== 'general' && found.indexOf(d) < 0) found.push(d); }
   depts.forEach(function (d) {
-    var names = [d.id.replace(/-/g, ' '), String(d.name || '').toLowerCase()];
-    names.forEach(function (n) { if (n && n !== 'general' && lq.indexOf(' ' + n + ' ') >= 0 && !hit) hit = d; });
+    var names = [d.id.replace(/-/g, ' '), String(d.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()];
+    names.forEach(function (p) { if (p && lq.indexOf(' ' + p + ' ') >= 0) add(d); });
   });
-  return hit;
+  lq.split(' ').forEach(function (w) {
+    var id = DEPT_ALIAS[w];
+    if (id) add(depts.filter(function (d) { return d.id === id; })[0]);
+  });
+  return found;
 }
-function deptCourses(dept) {
+function deptFor(q) { return deptsFor(q)[0] || null; }
+function deptCourses(dept, schoolOnly) {
   var out = [];
   (K.courses || []).forEach(function (c) {
-    if (!c.school) return;  // only courses marked with the school tag are forwarded
+    if (schoolOnly && !c.school) return;
     var ds = c.depts || [];
     var mine = ds.indexOf(dept.id) >= 0, general = ds.indexOf('general') >= 0;
     if (mine) out.push({ c: c, general: false });
@@ -441,6 +448,28 @@ function deptCourses(dept) {
   });
   return out;
 }
+// The complete department answer, built from the course data. The AI must present it, not guess.
+function deptBlock(q) {
+  var ds = deptsFor(q);
+  if (!ds.length) return '';
+  var lq = ' ' + q.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+  var schoolOnly = / school / .test(lq) && !/ (everything|all|both) /.test(lq);
+  var askChoice = !/ (school|everything|all|both) /.test(lq);
+  var out = ['DEPARTMENT RESULT (complete, from the site data. Do not leave any course out):'];
+  ds.forEach(function (d) {
+    var list = deptCourses(d, schoolOnly);
+    out.push(d.name + ': ' + (list.length ? list.length + ' course' + (list.length === 1 ? '' : 's') + (schoolOnly ? ' (school courses only)' : '') : 'NO COURSES ON THE SITE YET'));
+    list.forEach(function (x) {
+      out.push('  - ' + x.c.id + ' | ' + x.c.title + ' | code: ' + (x.c.code || '-') + ' | ' + (x.c.kind === 'pdf' ? 'PDF' : 'HTML') + ' | ' + (x.c.school ? 'school course' : 'not a school course') + (x.general ? ' | general course' : ''));
+    });
+  });
+  out.push(askChoice
+    ? 'The student did not say school or everything. Show the full list above (school courses are marked), then end with ONE short question: "Do you want only the school courses, or everything in this department?"'
+    : 'Show the list above exactly. Give each course its marker [[course:ID]], and also [[dl:ID]] for PDF courses. Include every course in the list.');
+  out.push('If a department says NO COURSES ON THE SITE YET, say so in one line, then offer to explain a topic from that subject or recommend a related course from the list. Never say the site has no courses when the list has some.');
+  return out.join('\n');
+}
+
 function forwardFor(q) {
   var lq = ' ' + q.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
   var sumWant = /summar|cheat ?sheet|revision|revise|exam notes/.test(lq);
@@ -473,13 +502,13 @@ function forwardFor(q) {
   }
   if (dept) {
     var courses = deptCourses(dept);
-    if (!courses.length) return { md: 'There are no school courses for **' + dept.name + '** yet.' };
+    if (!courses.length) return { md: 'There are no courses on the site for **' + dept.name + '** yet.' };
     var lines = courses.map(function (x) {
       return '- **' + x.c.title + '**' + (x.c.code ? ' (' + x.c.code + ')' : '') + ' — ' + (x.c.kind === 'pdf' ? 'PDF: open or download' : 'HTML: open online') + (x.general ? ' — *general course*' : '');
     });
     var marks = [];
     courses.forEach(function (x) { marks.push('[[course:' + x.c.id + ']]'); if (x.c.kind === 'pdf') marks.push('[[dl:' + x.c.id + ']]'); });
-    return { md: 'Here are the school courses for **' + dept.name + '**. Courses marked *general course* are open to every department:\n\n' + lines.join('\n') + '\n\n' + marks.join(' ') };
+    return { md: 'Here are the courses for **' + dept.name + '**. Courses marked *general course* are open to every department:\n\n' + lines.join('\n') + '\n\n' + marks.join(' ') };
   }
   return null;
 }
@@ -512,12 +541,12 @@ function recommendFor(q, focus) {
   var dept = deptFor(q);
   if (dept) {
     var list = deptCourses(dept);
-    if (!list.length) return { md: 'There are no school courses for **' + dept.name + '** on the site yet.' };
+    if (!list.length) return { md: 'There are no courses on the site for **' + dept.name + '** on the site yet.' };
     var rows = list.map(function (x) {
       var kind = x.c.kind === 'pdf' ? 'PDF: open or download' : 'HTML: open online';
       return '- **' + x.c.title + '**' + (x.c.code ? ' (' + x.c.code + ')' : '') + ' — ' + kind + (x.general ? ' — *general course*' : '');
     });
-    return { md: 'These are the school courses for **' + dept.name + '**. Courses marked *general course* are open to every department:\n\n' + rows.join('\n') + '\n\n' + list.map(function (x) { return '[[course:' + x.c.id + ']]'; }).join(' ') };
+    return { md: 'These are the courses for **' + dept.name + '**. Courses marked *general course* are open to every department:\n\n' + rows.join('\n') + '\n\n' + list.map(function (x) { return '[[course:' + x.c.id + ']]'; }).join(' ') };
   }
   var topical = Object.keys(tset(q)).filter(function (w) { return !/^(recommend|suggest|best|good|top|beginner|start|career|job|become|interested|interest|passion|love|enjoy|future|study|learn|want|new)$/.test(w); });
   var hits = search(topical.join(' '), focus), cs = hits.courses;
@@ -744,12 +773,12 @@ var FORWARD_RULES = 'TASK: the student asks you to forward courses or summaries.
   + 'If the student asks for a number, give that many. For a summary, use only entries marked summary ready: yes. '
   + 'Show each course with a card marker on its own: [[course:ID]] opens the course. For a PDF course, add [[dl:ID]] to show its download card. '
   + 'For a summary use [[sum:ID]]. Use the IDs exactly as listed. Never invent an ID. Keep the text short: one line per course with its code and type.';
-function catalogueText() {
-  var rows = ((K && K.courses) || []).filter(function (c) { return c.school; }).map(function (c) {
+function catalogueText(q) {
+  var rows = ((K && K.courses) || []).map(function (c) {
     var ready = SUM[c.id] && SUM[c.id].status === 'ok' ? 'yes' : 'no';
-    return '- id: ' + c.id + ' | title: ' + c.title + ' | code: ' + (c.code || '-') + ' | departments: ' + (c.depts || []).join('+') + ' | type: ' + (c.kind === 'pdf' ? 'PDF' : 'HTML') + ' | summary ready: ' + ready;
+    return '- id: ' + c.id + ' | title: ' + c.title + ' | code: ' + (c.code || '-') + ' | departments: ' + (c.depts || []).join('+') + ' | type: ' + (c.kind === 'pdf' ? 'PDF' : 'HTML') + ' | school course: ' + (c.school ? 'yes' : 'no') + ' | summary ready: ' + ready;
   });
-  return 'COURSE CATALOGUE (school courses only):\n' + (rows.join('\n') || '(none)') + '\n\n' + FORWARD_RULES;
+  var db = q ? deptBlock(q) : ''; return 'COURSE CATALOGUE (every course on the site):\n' + (rows.join('\n') || '(none)') + '\n\n' + (db ? db + '\n\n' : '') + FORWARD_RULES;
 }
 function isForwardIntent(t) {
   return /forward|send me|give me|show me|download|summar|cheat ?sheet|recommend|department|\bdept\b|which courses|what courses|any \d+ courses|courses? (on|in|for|from)/i.test(t);
@@ -771,8 +800,9 @@ function send(text, isRetry) {
     if (fb) { return Promise.resolve().then(function () { showAnswer(bub, fb.md, true, null); chat.push({ role: 'assistant', content: fb.md }); chat = chat.slice(-30); store.set('study_chat', chat); }).then(function () { setBusy(false); }); }
     return runLocal(text, bub, focus, q);
   }
+  if (/^\s*(school|everything|all|both)\b/i.test(text)) { for (var j = chat.length - 2; j >= 0; j--) if (chat[j].role === 'user') { q = chat[j].content + ' ' + text; break; } }
   buildContext(q, focus).then(function (c) {
-    if (isFwd) { c = { text: catalogueText(), hits: [] }; }
+    if (isFwd) { c = { text: catalogueText(q), hits: [] }; }
     ctrl = new AbortController();
     var hist = chat.slice(-10).map(function (m) { return { role: m.role, content: m.content }; });
     return getStream(hist, c.text, ctrl.signal).then(function (r) {
