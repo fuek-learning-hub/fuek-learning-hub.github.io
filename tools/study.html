@@ -248,7 +248,7 @@ function buildContext(question, focus) {
   lines.push('Website: ' + (site.name || 'Learning Hub') + (site.school ? ' of ' + site.school : '') + (site.tagline ? ' (' + site.tagline + ')' : ''));
   lines.push('Departments: ' + ((K.departments || []).map(function (d) { return d.name; }).join(', ') || 'none listed') + '. Courses: ' + K.courses.length + '. Lessons ready: ' + totalReady + '.');
   lines.push(GUIDE);
-  var db0 = deptBlock(q); if (db0) lines.push(db0);
+  try { var db0 = deptBlock(question); if (db0) lines.push(db0); } catch (e) { /* the department block must never stop an answer */ }
   var cs = focus ? K.courses.filter(function (c) { return c.id === focus; }) : K.courses;
   lines.push('');
   lines.push('COURSE CATALOG (id | title | departments | lessons ready of total)' + (focus ? ' - the student chose to study only from this course' : ''));
