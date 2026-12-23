@@ -6,6 +6,8 @@ const API = 'https://api.groq.com/openai/v1/chat/completions';
 const MODELS = ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'];
 const ALLOWED = ['https://fuek-learning-hub.github.io'];
 const MAX_BODY = 60000, MAX_MESSAGES = 12, MAX_MSG_CHARS = 2000, MAX_CONTEXT = 16000, MAX_TOKENS = 1200;
+const MODEL_TIMEOUT_MS = 15000;   // one AI model gets at most 15 seconds
+const TOTAL_BUDGET_MS = 25000;    // after 25 seconds, no new model is tried
 
 const SYSTEM = `You are "Nova", the friendly AI tutor of a school learning website. Students use you on their phones. If someone asks who you are, say you are Nova, the AI tutor of this website; if they ask which AI model or company is behind you, say you are an AI assistant and you do not know the technical details.
 
@@ -46,25 +48,33 @@ function reply(status, obj, h) {
 }
 
 // Asks each model in turn (no streaming). Returns the answer text or an error.
-async function ask(key, messages) {
+// Every attempt is logged with its result and time, so Render's Logs tab shows what happened.
+async function ask(key, messages, rid) {
   let last = { status: 502 };
   const tried = [];
+  const started = Date.now();
   for (const model of MODELS) {
+    if (Date.now() - started > TOTAL_BUDGET_MS) { tried.push('time limit reached'); break; }
+    const t0 = Date.now();
     let r;
     try {
       r = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
         body: JSON.stringify({ model, messages, stream: false, max_tokens: MAX_TOKENS, temperature: 0.4 }),
+        signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
       });
     } catch (e) {
-      tried.push(model + ': network error');
+      const timedOut = e && (e.name === 'TimeoutError' || e.name === 'AbortError');
+      console.log('[' + rid + '] ' + model + ': ' + (timedOut ? 'timed out' : 'network error: ' + (e && e.message)) + ' after ' + (Date.now() - t0) + 'ms');
+      tried.push(model + (timedOut ? ': timed out after 15s' : ': network error'));
       last = { status: 502 };
       continue;
     }
     if (r.ok) {
       const data = await r.json();
       const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      console.log('[' + rid + '] ' + model + ': answered in ' + (Date.now() - t0) + 'ms');
       if (text && String(text).trim()) return { text: String(text) };
       tried.push(model + ': empty answer');
       last = { status: 502 };
@@ -72,6 +82,7 @@ async function ask(key, messages) {
     }
     let detail = '';
     try { detail = (await r.text()).slice(0, 120).replace(/\s+/g, ' '); } catch (e) {}
+    console.log('[' + rid + '] ' + model + ': status ' + r.status + ' ' + detail.slice(0, 80) + ' after ' + (Date.now() - t0) + 'ms');
     tried.push(model + ': ' + r.status + (detail ? ' ' + detail : ''));
     last = { status: r.status };
     if (r.status === 401 || r.status === 403) break; // wrong key: other models will not help
@@ -101,8 +112,13 @@ const handler = async (event) => {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return reply(400, { error: 'Ask a question first.' }, h);
   const context = typeof body.context === 'string' ? body.context.slice(0, MAX_CONTEXT) : '';
 
+  const rid = Math.random().toString(36).slice(2, 7);
+  const t0 = Date.now();
+  console.log('[' + rid + '] question received: "' + msgs[msgs.length - 1].content.slice(0, 60) + '" context ' + context.length + ' chars');
+
   const messages = [{ role: 'system', content: SYSTEM + '\n\n<site_data>\n' + context + '\n</site_data>' }].concat(msgs);
-  const out = await ask(key, messages);
+  const out = await ask(key, messages, rid);
+  console.log('[' + rid + '] finished in ' + (Date.now() - t0) + 'ms ' + (out.error ? 'with an error' : 'with an answer'));
   if (out.error) {
     const busy = out.error.status === 429 || out.error.status === 503;
     const why = (out.tried || []).join(' | ');
@@ -350,6 +366,7 @@ http.createServer((req, res) => {
       res.writeHead(out.statusCode, out.headers || {});
       res.end(out.body || '');
     } catch (e) {
+      console.log('server error: ' + (e && e.message));
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'Nova could not answer. Please try again.' }));
     }
