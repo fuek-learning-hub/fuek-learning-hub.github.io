@@ -791,6 +791,7 @@ function send(text, isRetry) {
   if (!isRetry) { chat.push({ role: 'user', content: text }); addUser(text); }
   $('#q').value = ''; autoGrow(); setBusy(true);
   var bub = aiShell(), focus = $('#focus').value, st = { done: false };
+  var timedOut = false, waitTimer = null;
   // a vague message ("quiz me", "why?") borrows the topic of the last clear question; a clear one stands alone
   var strong = function (t) { var r = search(t, focus); return r.lessons.length > 0 && r.lessons[0].s >= 3; };
   var q = text; if (!strong(text) && !(typeof RECOMMEND_RE !== 'undefined' && RECOMMEND_RE.test(text.toLowerCase()))) { for (var i = chat.length - 2; i >= 0; i--) if (chat[i].role === 'user' && strong(chat[i].content)) { q = chat[i].content + ' ' + text; break; } }
@@ -804,6 +805,7 @@ function send(text, isRetry) {
   buildContext(q, focus).then(function (c) {
     if (isFwd) { c = { text: catalogueText(q), hits: [] }; }
     ctrl = new AbortController();
+    timedOut = false; waitTimer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, 30000);
     var hist = chat.slice(-10).map(function (m) { return { role: m.role, content: m.content }; });
     return getStream(hist, c.text, ctrl.signal).then(function (r) {
       var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', acc = '', pending = false;
@@ -831,9 +833,10 @@ function send(text, isRetry) {
     var qd = quota(); qd.used++; store.set('study_quota', qd);
   }).catch(function (e) {
     st.done = true;
+    if (timedOut) { clearTimeout(waitTimer); bub.innerHTML = ''; return aiFallback({ message: 'The AI took longer than 30 seconds.' }, text, bub, focus, q); }
     if (e && e.name === 'AbortError') { var partial = bub.textContent || ''; if (partial && !bub.querySelector('.typing')) { chat.push({ role: 'assistant', content: partial }); store.set('study_chat', chat); } else bub.parentNode.remove(); return; }
     return aiFallback(e, text, bub, focus, q);
-  }).then(function () { ctrl = null; setBusy(false); });
+  }).then(function () { clearTimeout(waitTimer); ctrl = null; setBusy(false); });
 }
 function autoGrow() { var q = $('#q'); q.style.height = 'auto'; q.style.height = Math.min(130, q.scrollHeight) + 'px'; }
 function welcome() {
