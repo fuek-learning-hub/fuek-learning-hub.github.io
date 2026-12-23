@@ -4,7 +4,7 @@
 #   [maths] writes formulas in LaTeX      [long] writes longer, multi-part lessons
 # To build a course around your own syllabus, save it as syllabi/<course-name-with-dashes>.txt
 Introduction to Programming [rewrite] [dept=computer-science] [school] [code=COS10C]
-Introduction to Agriculture [rewrite]
+Introduction to Agriculture [rewrite] [dept=agriculture]
 Calculus I [maths] [rewrite] [images=5] [dept=mathematics+computer-science]
 
 Introduction to Biology [rewrite] [dept=biology]
