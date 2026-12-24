@@ -444,7 +444,6 @@ function deptCourses(dept, schoolOnly) {
     var ds = c.depts || [];
     var mine = ds.indexOf(dept.id) >= 0, general = ds.indexOf('general') >= 0;
     if (mine) out.push({ c: c, general: false });
-    else if (general) out.push({ c: c, general: true });
   });
   return out;
 }
