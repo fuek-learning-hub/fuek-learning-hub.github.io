@@ -24,12 +24,27 @@ In ordinary text write \$ for a dollar sign, \% for percent and \& for an ampers
 A page holds about 240 words, so use the length target you are given.
 Reply with the LaTeX only. No explanation, no code fences."""
 
+MATHS_CHECKS = r"""COMPUTED CHECKS (maths courses only). Every worked example must end with ONE LaTeX comment line, in exactly this form. A computer runs it to check the example:
+% CHECK: <expression> == <expected value> | shows: <the answer exactly as the example prints it>
+- Use SymPy names only: Matrix([[1,2],[3,4]]).det(), Lin(A, b) (solves A x = b and returns a list), Rational(5,3) for fractions, sqrt(2), pi, diff(f, x), integrate(f, (x, 0, 1)), solve(eq, x), factor(p), expand(p), simplify(e).
+- Plain ASCII only in the CHECK line. No imports, no semicolons, no backslashes. Use only the names above.
+- The expected value must be the correct answer. Work it out carefully before you write the example. A wrong answer rejects the lesson.
+- The answer printed in the example must contain the checked answer, written as in the | shows: part.
+Example of a correct worked example:
+\begin{example}
+Solve 2x + 3y = 8 and 5x - 3y = 7. Adding the equations gives 7x = 15, so x = 15/7. Substituting gives y = 26/21. The solution is x = 15/7, y = 26/21.
+% CHECK: Lin([[2,3],[5,-3]],[8,7]) == [Rational(15,7), Rational(26,21)] | shows: 15/7, 26/21
+\end{example}
+"""
+
 SAFE_RULES = """SAFE MODE (earlier attempts at this lesson failed to compile): write plain prose and simple lists only.
 Do not use any table except the Key terms table. Do not use $, %, &, #, _ or any maths in the text: spell out 'percent', 'dollars' and 'and'.
 Keep the required boxes and sections exactly as in the style example."""
 
-def build_prompt(lesson_no, outline_line, subtopics, style_example, reasons=None, words=None, safe=False):
+def build_prompt(lesson_no, outline_line, subtopics, style_example, reasons=None, words=None, safe=False, maths=False):
     p = RULES + "\n\nLESSON NUMBER: %d\nOUTLINE: %s\nSUB-TOPICS TO COVER: %s\n" % (lesson_no, outline_line, "; ".join(subtopics))
+    if maths:
+        p += "\n" + MATHS_CHECKS + "\n"
     if words:
         p += "LENGTH TARGET: about %d words in total for this lesson.\n" % words
     if safe:
@@ -46,7 +61,7 @@ def clean(text):
 def write_lesson(lesson_no, outline_line, subtopics, style_example, out_path, ask, maths=False, words=None, safe=False):
     reasons = None
     for attempt in range(1, MAX_TRIES + 1):
-        reply = ask(build_prompt(lesson_no, outline_line, subtopics, style_example, reasons, words, safe))
+        reply = ask(build_prompt(lesson_no, outline_line, subtopics, style_example, reasons, words, safe, maths))
         if not reply or not str(reply).strip():
             reasons = ["the model gave no reply; trying again"]
             continue  # an empty reply is a failed try, not a crash

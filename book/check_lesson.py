@@ -2,6 +2,9 @@
 Usage: python check_lesson.py lesson.tex
 Exit 0 = accepted. Exit 1 = rejected, with the reasons printed for the writer to fix."""
 import os, re, subprocess, sys, tempfile, shutil
+from verify_math import verify as verify_maths
+
+CHECK_COMMENT = re.compile(r"^\s*%\s*CHECK:")  # computed-check comment lines are kept exactly as written
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MIN_PAGES = 1  # a lesson needs at least one full page; its length is otherwise set by its content
@@ -46,6 +49,9 @@ def sanitize(body, maths=False):
     body = "".join(ch if (ord(ch) < 0x2000 or ch in "\u2192\u2190\u21d2\u2264\u2265\u2248\u2260\u221e\u2211\u00b1\u00f7") else " " for ch in body)
     out, depth = [], 0
     for line in body.split("\n"):
+        if CHECK_COMMENT.match(line):
+            out.append(line)
+            continue
         opens = len(re.findall(r"\\begin\{(?:%s)\}" % _COLUMN_ENVS, line))
         closes = len(re.findall(r"\\end\{(?:%s)\}" % _COLUMN_ENVS, line))
         inside = depth > 0 or opens > 0
@@ -103,6 +109,8 @@ def measure(body):
 def check(path, maths=False):
     body = open(path, encoding="utf-8").read()
     reasons = check_text(body, maths)
+    if maths:
+        reasons += verify_maths(body)  # every worked example's arithmetic is run by code
     pages, errs = compile_pages(body)
     if errs:
         reasons += ["LaTeX error: " + e for e in errs]
