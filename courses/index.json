@@ -353,34 +353,19 @@
   "school": true
  },
  {
-  "id": "geometry",
-  "title": "Geometry",
-  "total": 1,
-  "ready": 1,
+  "id": "introduction-to-calculus",
+  "title": "Introduction to Calculus",
+  "total": 8,
+  "ready": 0,
   "theme": {
-   "hue": 124,
-   "code": "GEOM"
+   "hue": 241,
+   "code": "INTR"
   },
   "depts": [
    "mathematics"
   ],
   "kind": "pdf",
-  "manual": true
- },
- {
-  "id": "motion",
-  "title": "Motion",
-  "total": 1,
-  "ready": 1,
-  "theme": {
-   "hue": 270,
-   "code": "MOTI"
-  },
-  "depts": [
-   "physics"
-  ],
-  "kind": "html",
-  "manual": true,
-  "url": "courses/manual/motion.html"
+  "code": "",
+  "school": false
  }
 ]
