@@ -1,8 +1,0 @@
-1. Functions and graphs | functions, domain and range, function notation, graphs of linear and quadratic functions
-2. Limits | the idea of a limit, evaluating limits by substitution, one-sided limits, limit laws
-3. Continuity | continuous functions, removable and jump discontinuities, the intermediate value idea
-4. The derivative | average and instantaneous rate of change, the derivative as a limit, tangent lines
-5. Differentiation rules | power, constant multiple, sum, product and quotient rules, the chain rule
-6. Applications of derivatives | increasing and decreasing functions, maxima and minima, optimisation problems
-7. Curve sketching | concavity, the second derivative, inflection points, sketching graphs
-8. Integration | antiderivatives, the indefinite integral, the definite integral, area under a curve, the fundamental theorem of calculus
