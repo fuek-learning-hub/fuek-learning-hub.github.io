@@ -1,0 +1,72 @@
+{
+ "title": "Introduction to Calculus",
+ "lessons": [
+  {
+   "title": "Functions and graphs",
+   "focus": "functions, domain and range, function notation, graphs of linear and quadratic functions",
+   "file": "tex-01",
+   "tex": "\\lessonlabel{1}\n\\section{Functions and Graphs}\n\n\\begin{note}\n\\textbf{Learning outcomes.} By the end of this lesson you should be able to:\n\\begin{itemize}\n  \\item define a \\term{function} and explain the idea of input and output;\n  \\item state what the \\term{domain} and \\term{range} of a function are;\n  \\item use function notation correctly;\n  \\item sketch the graphs of linear and quadratic functions and read basic information from them.\n\\end{itemize}\n\\end{note}\n\n\\subsection{What is a function?}\n\nA \\term{function} is a rule that assigns to each element of a set called the \\term{domain} exactly one element of another set called the \\term{codomain}. The assigned element is called the \\term{output} or \\term{value} of the function. If the rule is written as \\(f\\), we write \\(f(x)=y\\) to mean that the input \\(x\\) produces the output \\(y\\).\n\nFor example, the rule ``multiply by two'' takes any real number \\(x\\) and returns \\(2x\\). We write this as \\(f(x)=2x\\). Here the domain is all real numbers, and the range is also all real numbers because any real number can be written as \\(2x\\) for some \\(x\\).\n\n\\subsection{Domain and range}\n\nThe \\term{domain} of a function is the set of all inputs for which the rule makes sense. The \\term{range} (or image) is the set of all possible outputs. Determining domain and range often requires looking at the algebraic expression.\n\n* Example: \\(g(x)=\\sqrt{x-1}\\). The square root is defined only for non negative arguments, so we need \\(x-1\\ge 0\\). Thus the domain is \\([1,\\infty)\\). The smallest output is \\(\\sqrt{0}=0\\), and as \\(x\\) grows the output grows without bound, so the range is \\([0,\\infty)\\).\n\n* Example: \\(h(x)=\\frac{1}{x}\\). Division by zero is undefined, so the domain is all real numbers except \\(0\\). The output can be any non zero real number, so the range is \\(\\mathbb{R}\\setminus\\{0\\}\\).\n\n\\subsection{Function notation}\n\nFunction notation uses a single letter, usually \\(f\\), \\(g\\), or \\(h\\), followed by parentheses containing the input. The notation \\(f(3)\\) means ``the value of \\(f\\) when the input is \\(3\\)''. It is not multiplication; \\(f(3)\\) is a single symbol.\n\nWhen a function is defined by a formula, we write the formula after an equals sign, for example \\(f(x)=x^{2}+1\\). To evaluate at a specific input we replace the variable by the number: \\(f(2)=2^{2}+1=5\\).\n\n\\begin{example}\nLet \\(f(x)=2x+3\\). To find \\(f(4)\\) we substitute \\(4\\) for \\(x\\):\n\\[\nf(4)=2\\cdot4+3=11.\n\\]\n% CHECK: 2*4+3 == 11 | shows: 11\n\\end{example}\n\n\\subsection{Graphs of linear functions}\n\nA linear function has the form \\(f(x)=mx+b\\) where \\(m\\) is the slope and \\(b\\) is the \\(y\\)-intercept. Its graph is a straight line. The slope tells how steep the line is: a positive \\(m\\) makes the line rise from left to right, a negative \\(m\\) makes it fall.\n\nTo sketch the graph we can use two points:\n1. The intercept \\((0,b)\\) because when \\(x=0\\) the output is \\(b\\).\n2. A second point obtained by moving one unit in \\(x\\) and \\(m\\) units in \\(y\\). For example, if \\(m=2\\) and \\(b=-1\\), the point \\((1,1)\\) lies on the line.\n\nConnecting the points with a straight line gives the complete graph. The domain of any linear function is all real numbers, and the range is also all real numbers.\n\n\\subsection{Graphs of quadratic functions}\n\nA quadratic function has the form \\(f(x)=ax^{2}+bx+c\\) with \\(a\\neq0\\). Its graph is a parabola that opens upward if \\(a>0\\) and downward if \\(a<0\\). Key features are:\n\n* **Vertex** -- the highest or lowest point. Its \\(x\\)-coordinate is \\(-\\frac{b}{2a}\\). Substituting this \\(x\\) into the formula gives the \\(y\\)-coordinate.\n* **Axis of symmetry** -- the vertical line \\(x=-\\frac{b}{2a}\\) that splits the parabola into mirror images.\n* **Intercepts** -- the points where the graph meets the axes. The \\(y\\)-intercept is \\((0,c)\\). The \\(x\\)-intercepts are the solutions of \\(ax^{2}+bx+c=0\\).\n\n\\begin{example}\nConsider \\(f(x)=x^{2}-4x+3\\). The vertex \\(x\\)-coordinate is \\(-\\frac{-4}{2\\cdot1}=2\\). Evaluating at \\(x=2\\):\n\\[\nf(2)=2^{2}-4\\cdot2+3=-1.\n\\]\nThus the vertex is \\((2,-1)\\). The graph opens upward because the coefficient of \\(x^{2}\\) is positive.\n% CHECK: (2**2-4*2+3) == -1 | shows: -1\n\\end{example}\n\nThe domain of a quadratic function is all real numbers. The range is \\([k,\\infty)\\) if the parabola opens upward, where \\(k\\) is the \\(y\\)-coordinate of the vertex; or \\((-\\infty,k]\\) if it opens downward.\n\n\\subsection{Key test}\n\n\\begin{keytest}\n\\textbf{Key test.} Given the function \\(f(x)=3x-5\\):\n\\begin{enumerate}\n  \\item State the domain and range.\n  \\item Find the \\(y\\)-intercept.\n  \\item Compute \\(f(2)\\).\n\\end{enumerate}\n\\end{keytest}\n\n\\subsection{Exercises}\n\n\\begin{enumerate}\n  \\item Write the domain and range of \\(g(x)=\\frac{1}{x-2}\\).\n  \\item For the linear function \\(h(x)=-\\tfrac{1}{2}x+4\\), plot the points \\((0,4)\\) and \\((2,3)\\) and draw the line.\n  \\item Find the vertex of \\(p(x)=2x^{2}+8x+5\\) and state whether the parabola opens upward or downward.\n  \\item Use function notation to express ``the square of a number minus seven''. Evaluate this function at \\(x=5\\).\n\\end{enumerate}\n\n\\subsection{Key terms}\n\n\\begin{tabular}{@{}p{3.6cm}p{10.4cm}@{}}\n\\toprule\n\\textbf{Term} & \\textbf{Meaning} \\\\\n\\midrule\nFunction & A rule that assigns exactly one output to each input in its domain. \\\\\nDomain & The set of all permissible inputs for a function. \\\\\nRange & The set of all possible outputs of a function. \\\\\nLinear function & A function of the form \\(f(x)=mx+b\\); its graph is a straight line. \\\\\nQuadratic function & A function of the form \\(f(x)=ax^{2}+bx+c\\); its graph is a parabola. \\\\\nSlope & The rate of change of a linear function; rise over run. \\\\\nVertex & The highest or lowest point of a parabola. \\\\\nAxis of symmetry & The vertical line that divides a parabola into two mirror images. \\\\\n\\bottomrule\n\\end{tabular}\n"
+  },
+  {
+   "title": "Limits",
+   "focus": "the idea of a limit, evaluating limits by substitution, one-sided limits, limit laws",
+   "file": "tex-02",
+   "tex": "\\lessonlabel{2}\n\\section{Limits}\n\n\\begin{note}\n\\textbf{Learning outcomes.} By the end of this lesson you should be able to:\n\\begin{itemize}\n  \\item describe what a limit represents;\n  \\item evaluate simple limits by direct substitution;\n  \\item distinguish left hand and right hand limits;\n  \\item apply the basic limit laws to combine limits.\n\\end{itemize}\n\\end{note}\n\n\\subsection{The idea of a limit}\n\nA \\term{limit} describes the value that a function $f(x)$ approaches as the input $x$ gets arbitrarily close to a particular point $a$. The function itself need not be defined at $a$; the limit only concerns nearby values. Symbolically we write $\\lim_{x\\to a} f(x)=L$ to mean ``as $x$ approaches $a$, $f(x)$ approaches $L$''.\n\n\\subsection{Evaluating limits by substitution}\n\nIf $f$ is continuous at $a$, the limit can be found by simply substituting $a$ into the formula. For example, $f(x)=3x+2$ is continuous everywhere, so\n\\[\n\\lim_{x\\to 4} (3x+2)=3\\cdot4+2=14.\n\\]\n\n\\begin{example}\nFind $\\displaystyle\\lim_{x\\to 5}\\,(2x-7)$. Substituting $x=5$ gives $2\\cdot5-7=3$. Hence the limit equals $3$.\n% CHECK: 2*5-7 == 3 | shows: 3\n\\end{example}\n\nWhen the formula contains a factor that becomes zero in the denominator, direct substitution gives an undefined expression. In such cases we simplify first.\n\n\\begin{example}\nEvaluate $\\displaystyle\\lim_{x\\to 2}\\frac{x^{2}-4}{\\,x-2\\,}$. Factor the numerator: $x^{2}-4=(x-2)(x+2)$. Cancel the common factor $(x-2)$ (which is allowed because we are only interested in $x$ near but not equal to $2$). The expression simplifies to $x+2$. Substituting $x=2$ yields $2+2=4$. Thus the limit is $4$.\n% CHECK: 2+2 == 4 | shows: 4\n\\end{example}\n\n\\subsection{One sided limits}\n\nSometimes we need the value approached from only one side of $a$. The left hand limit, written $\\lim_{x\\to a^-} f(x)$, uses $x$ values less than $a$. The right hand limit, $\\lim_{x\\to a^+} f(x)$, uses $x$ values greater than $a$. Both must exist and be equal for the two sided limit to exist.\n\n\\begin{example}\nConsider $f(x)=\\frac{|x|}{x}$. For $x>0$, $|x|=x$ so $f(x)=1$. For $x<0$, $|x|=-x$ so $f(x)=-1$. Hence\n\\[\n\\lim_{x\\to 0^+}\\frac{|x|}{x}=1,\\qquad\n\\lim_{x\\to 0^-}\\frac{|x|}{x}=-1.\n\\]\nSince the one sided limits differ, $\\lim_{x\\to 0}\\frac{|x|}{x}$ does not exist.\n% CHECK: 1 == 1 | shows: 1\n\\end{example}\n\n\\subsection{Limit laws}\n\nThe limit laws allow us to break complicated limits into simpler pieces. If $\\lim_{x\\to a} f(x)=L$ and $\\lim_{x\\to a} g(x)=M$, then:\n\n\\begin{itemize}\n  \\item \\textbf{Sum law:} $\\displaystyle\\lim_{x\\to a}[f(x)+g(x)]=L+M$.\n  \\item \\textbf{Product law:} $\\displaystyle\\lim_{x\\to a}[f(x)g(x)]=LM$.\n  \\item \\textbf{Quotient law:} If $M\\neq0$, $\\displaystyle\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\frac{L}{M}$.\n  \\item \\textbf{Constant multiple law:} $\\displaystyle\\lim_{x\\to a}[c\\,f(x)]=cL$ for any constant $c$.\n\\end{itemize}\n\n\\begin{example}\nFind $\\displaystyle\\lim_{x\\to 3}\\frac{2x^{2}+5x-3}{x-1}$. Write the numerator as $2x^{2}+5x-3$ and the denominator as $x-1$. Evaluate the limits of numerator and denominator separately:\n\\[\n\\lim_{x\\to 3}(2x^{2}+5x-3)=2\\cdot3^{2}+5\\cdot3-3=18+15-3=30,\n\\]\n\\[\n\\lim_{x\\to 3}(x-1)=3-1=2.\n\\]\nSince the denominator limit is non zero, the quotient law gives $\\displaystyle\\lim_{x\\to 3}\\frac{2x^{2}+5x-3}{x-1}=30/2=15$.\n% CHECK: 30/2 == 15 | shows: 15\n\\end{example}\n\n\\begin{keytest}\n\\textbf{Key test.} Compute $\\displaystyle\\lim_{x\\to 1}\\frac{x^{2}-1}{x-1}$ by simplifying first, then by using limit laws. Both methods should give the same answer.\n\\end{keytest}\n\n\\subsection{Exercises}\n\n\\begin{enumerate}\n  \\item Evaluate $\\displaystyle\\lim_{x\\to -2}(4x+9)$.\n  \\item Find $\\displaystyle\\lim_{x\\to 0}\\frac{x^{2}}{x}$ by simplifying first.\n  \\item Determine the left hand and right hand limits of $f(x)=\\frac{1}{x}$ as $x\\to 0$.\n  \\item Use limit laws to compute $\\displaystyle\\lim_{x\\to 5}\\frac{3x-5}{x+2}$.\n\\end{enumerate}\n\n\\subsection{Key terms}\n\n\\begin{tabular}{@{}p{3.6cm}p{10.4cm}@{}}\n\\toprule\n\\textbf{Term} & \\textbf{Meaning} \\\\\n\\midrule\nLimit & The value a function approaches as the input approaches a point. \\\\\nOne sided limit & Limit taken from only the left or right of a point. \\\\\nContinuous & A function whose limit at a point equals its value there. \\\\\nLimit law & Rules that allow limits of sums, products, quotients, etc., to be computed from simpler limits. \\\\\n\\bottomrule\n\\end{tabular}\n"
+  },
+  {
+   "title": "Continuity",
+   "focus": "continuous functions, removable and jump discontinuities, the intermediate value idea",
+   "file": null,
+   "fails": 1
+  },
+  {
+   "title": "The derivative",
+   "focus": "average and instantaneous rate of change, the derivative as a limit, tangent lines",
+   "file": null,
+   "fails": 1
+  },
+  {
+   "title": "Differentiation rules",
+   "focus": "power, constant multiple, sum, product and quotient rules, the chain rule",
+   "file": null,
+   "fails": 1
+  },
+  {
+   "title": "Applications of derivatives",
+   "focus": "increasing and decreasing functions, maxima and minima, optimisation problems",
+   "file": null,
+   "fails": 1
+  },
+  {
+   "title": "Curve sketching",
+   "focus": "concavity, the second derivative, inflection points, sketching graphs",
+   "file": null,
+   "fails": 1
+  },
+  {
+   "title": "Integration",
+   "focus": "antiderivatives, the indefinite integral, the definite integral, area under a curve, the fundamental theorem of calculus",
+   "file": null,
+   "fails": 1
+  }
+ ],
+ "theme": {
+  "hue": 335,
+  "code": "CAL2"
+ },
+ "cover_plan": {
+  "subtitle": "Discover Change, Motion, and Growth",
+  "elements": [
+   "Limits and approaching values",
+   "Derivatives and slopes of curves",
+   "Integrals and area under curves",
+   "Graph of a function",
+   "Infinity symbol",
+   "Rate of change examples",
+   "Optimization problems",
+   "Chain rule illustration",
+   "Fundamental theorem of calculus",
+   "Tangent line to a curve"
+  ]
+ }
+}
