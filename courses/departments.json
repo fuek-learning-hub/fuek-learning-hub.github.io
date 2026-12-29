@@ -1,351 +1,186 @@
 [
  {
-  "id": "arabic",
-  "name": "Arabic",
-  "full": "Arabic (B.A. Ed. / Education & Arabic Language)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "arabic",
-   "arabic-language"
-  ]
+  "id": "arabic-arabic-b-a-ed-education-arabic-language",
+  "name": "Arabic | Arabic (B.A. Ed. / Education & Arabic Language)"
  },
  {
-  "id": "christian-religious-studies",
-  "name": "Christian Religious Studies",
-  "full": "Christian Religious Studies Education (B.A. Ed.)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "christian-religious-studies"
-  ]
+  "id": "christian-religious-studies-christian-religious-studies-education-b-a-ed",
+  "name": "Christian Religious Studies | Christian Religious Studies Education (B.A. Ed.)"
  },
  {
-  "id": "english",
-  "name": "English",
-  "full": "English Language Education (B.A. Ed. / Education & English Language)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "english",
-   "english-language"
-  ]
+  "id": "english-english-language-education-b-a-ed-education-english-language",
+  "name": "English | English Language Education (B.A. Ed. / Education & English Language)"
  },
  {
-  "id": "french",
-  "name": "French",
-  "full": "French Language Education (B.A. Ed.)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "french",
-   "french-language"
-  ]
+  "id": "french-french-language-education-b-a-ed",
+  "name": "French | French Language Education (B.A. Ed.)"
  },
  {
-  "id": "hausa",
-  "name": "Hausa",
-  "full": "Hausa Language Education (B.A. Ed. / Education & Hausa)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "hausa",
-   "hausa-language"
-  ]
+  "id": "hausa-hausa-language-education-b-a-ed-education-hausa",
+  "name": "Hausa | Hausa Language Education (B.A. Ed. / Education & Hausa)"
  },
  {
-  "id": "history",
-  "name": "History",
-  "full": "History Education (B.A. Ed.)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "history"
-  ]
+  "id": "history-history-education-b-a-ed",
+  "name": "History | History Education (B.A. Ed.)"
  },
  {
-  "id": "islamic-studies",
-  "name": "Islamic Studies",
-  "full": "Islamic Studies Education (B.A. Ed. / Education & Islamic Studies)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "islamic-studies"
-  ]
+  "id": "islamic-studies-islamic-studies-education-b-a-ed-education-islamic-studies",
+  "name": "Islamic Studies | Islamic Studies Education (B.A. Ed. / Education & Islamic Studies)"
  },
  {
-  "id": "yoruba",
-  "name": "Yoruba",
-  "full": "Yoruba Education (B.A. Ed.)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "yoruba"
-  ]
+  "id": "yoruba-yoruba-education-b-a-ed",
+  "name": "Yoruba | Yoruba Education (B.A. Ed.)"
  },
  {
-  "id": "creative-arts",
-  "name": "Creative Arts",
-  "full": "Creative Arts Education (B.A. Ed.)",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "creative-arts"
-  ]
+  "id": "creative-arts-creative-arts-education-b-a-ed",
+  "name": "Creative Arts | Creative Arts Education (B.A. Ed.)"
  },
  {
-  "id": "language-arts-and-communication",
-  "name": "Language Arts and Communication",
-  "full": "Language Arts and Communication",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "language-arts-communication"
-  ]
+  "id": "language-arts-and-communication-language-arts-and-communication",
+  "name": "Language Arts and Communication | Language Arts and Communication"
  },
  {
-  "id": "music",
-  "name": "Music",
-  "full": "Music Education",
-  "faculty": "Faculty of Arts & Social Science Education",
-  "keys": [
-   "music"
-  ]
+  "id": "music-music-education",
+  "name": "Music | Music Education"
  },
  {
-  "id": "educational-management",
-  "name": "Educational Management",
-  "full": "Educational Management (B.Ed.)",
-  "faculty": "Faculty of Education",
-  "keys": [
-   "educational-management"
-  ]
+  "id": "educational-management-educational-management-b-ed",
+  "name": "Educational Management | Educational Management (B.Ed.)"
  },
  {
-  "id": "guidance-and-counselling",
-  "name": "Guidance and Counselling",
-  "full": "Guidance & Counselling (B.Ed.)",
-  "faculty": "Faculty of Education",
-  "keys": [
-   "guidance-counselling"
-  ]
+  "id": "guidance-and-counselling-guidance-counselling-b-ed",
+  "name": "Guidance and Counselling | Guidance & Counselling (B.Ed.)"
  },
  {
-  "id": "educational-technology",
-  "name": "Educational Technology",
-  "full": "Educational Technology (B.Ed.)",
-  "faculty": "Faculty of Education",
-  "keys": [
-   "educational-technology"
-  ]
+  "id": "educational-technology-educational-technology-b-ed",
+  "name": "Educational Technology | Educational Technology (B.Ed.)"
  },
  {
-  "id": "library-and-information-science",
-  "name": "Library and Information Science",
-  "full": "Library & Information Science (B.Ed. / B.Sc. Ed.)",
-  "faculty": "Faculty of Education",
-  "keys": [
-   "library-information-science"
-  ]
+  "id": "library-and-information-science-library-information-science-b-ed-b-sc-ed",
+  "name": "Library and Information Science | Library & Information Science (B.Ed. / B.Sc. Ed.)"
  },
  {
-  "id": "biology",
-  "name": "Biology",
-  "full": "Biology Education (B.Sc. Ed. / Education & Biology)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "biology"
-  ]
+  "id": "biology-biology-education-b-sc-ed-education-biology",
+  "name": "Biology | Biology Education (B.Sc. Ed. / Education & Biology)"
  },
  {
-  "id": "chemistry",
-  "name": "Chemistry",
-  "full": "Chemistry Education (B.Sc. Ed. / Education & Chemistry)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "chemistry"
-  ]
+  "id": "chemistry-chemistry-education-b-sc-ed-education-chemistry",
+  "name": "Chemistry | Chemistry Education (B.Sc. Ed. / Education & Chemistry)"
+ },
+ {
+  "id": "computer-science-computer-science-education-b-sc-ed-education-computer-science",
+  "name": "Computer Science | Computer Science Education (B.Sc. Ed. / Education & Computer Science)"
+ },
+ {
+  "id": "mathematics-mathematics-education-b-sc-ed-education-mathematics",
+  "name": "Mathematics | Mathematics Education (B.Sc. Ed. / Education & Mathematics)"
+ },
+ {
+  "id": "physics-physics-education-b-sc-ed",
+  "name": "Physics | Physics Education (B.Sc. Ed.)"
+ },
+ {
+  "id": "integrated-science-integrated-science-b-sc-ed-education-integrated-science",
+  "name": "Integrated Science | Integrated Science (B.Sc. Ed. / Education & Integrated Science)"
+ },
+ {
+  "id": "human-kinetics-human-kinetics-b-sc-ed",
+  "name": "Human Kinetics | Human Kinetics (B.Sc. Ed.)"
+ },
+ {
+  "id": "health-health-education-b-sc-ed",
+  "name": "Health | Health Education (B.Sc. Ed.)"
+ },
+ {
+  "id": "environmental-environmental-education-b-sc-ed",
+  "name": "Environmental | Environmental Education (B.Sc. Ed.)"
+ },
+ {
+  "id": "geography-geography-education-b-sc-ed-education-geography",
+  "name": "Geography | Geography Education (B.Sc. Ed. / Education & Geography)"
+ },
+ {
+  "id": "adult-and-continuing-adult-continuing-education-b-ed",
+  "name": "Adult and Continuing | Adult & Continuing Education (B.Ed.)"
+ },
+ {
+  "id": "early-childhood-early-childhood-education-b-ed",
+  "name": "Early Childhood | Early Childhood Education (B.Ed.)"
+ },
+ {
+  "id": "primary-primary-education-b-ed",
+  "name": "Primary | Primary Education (B.Ed.)"
+ },
+ {
+  "id": "special-needs-special-needs-education-b-ed",
+  "name": "Special Needs | Special Needs Education (B.Ed.)"
+ },
+ {
+  "id": "agriculture-agricultural-education-agricultural-science-education-b-sc-ed",
+  "name": "Agriculture | Agricultural Education / Agricultural Science & Education (B.Sc. Ed.)"
+ },
+ {
+  "id": "business-business-education-b-sc-ed",
+  "name": "Business | Business Education (B.Sc. Ed.)"
+ },
+ {
+  "id": "home-economics-home-economics-education-b-sc-ed",
+  "name": "Home Economics | Home Economics & Education (B.Sc. Ed.)"
+ },
+ {
+  "id": "technology-technology-education-b-tech-ed-or-similar",
+  "name": "Technology | Technology Education (B.Tech. Ed. or similar)"
+ },
+ {
+  "id": "social-studies-and-civic-social-studies-civic-education-b-ed",
+  "name": "Social Studies and Civic | Social Studies & Civic Education (B.Ed.)"
+ },
+ {
+  "id": "economics-economics-education-b-sc-ed-education-economics",
+  "name": "Economics | Economics Education (B.Sc. Ed. / Education & Economics)"
+ },
+ {
+  "id": "political-science-political-science-education-b-sc-ed-education-political-science",
+  "name": "Political Science | Political Science Education (B.Sc. Ed. / Education & Political Science)"
+ },
+ {
+  "id": "entrepreneurship-entrepreneurship-education-b-sc-ed",
+  "name": "Entrepreneurship | Entrepreneurship Education (B.Sc. Ed.)"
+ },
+ {
+  "id": "sustainable-development-sustainable-development-studies",
+  "name": "Sustainable Development | Sustainable Development Studies"
  },
  {
   "id": "computer-science",
-  "name": "Computer Science",
-  "full": "Computer Science Education (B.Sc. Ed. / Education & Computer Science)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "computer-science"
-  ]
- },
- {
-  "id": "mathematics",
-  "name": "Mathematics",
-  "full": "Mathematics Education (B.Sc. Ed. / Education & Mathematics)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "mathematics"
-  ]
- },
- {
-  "id": "physics",
-  "name": "Physics",
-  "full": "Physics Education (B.Sc. Ed.)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "physics"
-  ]
- },
- {
-  "id": "integrated-science",
-  "name": "Integrated Science",
-  "full": "Integrated Science (B.Sc. Ed. / Education & Integrated Science)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "integrated-science"
-  ]
- },
- {
-  "id": "human-kinetics",
-  "name": "Human Kinetics",
-  "full": "Human Kinetics (B.Sc. Ed.)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "human-kinetics"
-  ]
- },
- {
-  "id": "health",
-  "name": "Health",
-  "full": "Health Education (B.Sc. Ed.)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "health"
-  ]
- },
- {
-  "id": "environmental",
-  "name": "Environmental",
-  "full": "Environmental Education (B.Sc. Ed.)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "environmental"
-  ]
- },
- {
-  "id": "geography",
-  "name": "Geography",
-  "full": "Geography Education (B.Sc. Ed. / Education & Geography)",
-  "faculty": "Faculty of Science Education",
-  "keys": [
-   "geography"
-  ]
- },
- {
-  "id": "adult-and-continuing",
-  "name": "Adult and Continuing",
-  "full": "Adult & Continuing Education (B.Ed.)",
-  "faculty": "Faculty of Specialized Education",
-  "keys": [
-   "adult-continuing"
-  ]
- },
- {
-  "id": "early-childhood",
-  "name": "Early Childhood",
-  "full": "Early Childhood Education (B.Ed.)",
-  "faculty": "Faculty of Specialized Education",
-  "keys": [
-   "early-childhood"
-  ]
- },
- {
-  "id": "primary",
-  "name": "Primary",
-  "full": "Primary Education (B.Ed.)",
-  "faculty": "Faculty of Specialized Education",
-  "keys": [
-   "primary"
-  ]
- },
- {
-  "id": "special-needs",
-  "name": "Special Needs",
-  "full": "Special Needs Education (B.Ed.)",
-  "faculty": "Faculty of Specialized Education",
-  "keys": [
-   "special-needs"
-  ]
+  "name": "Computer Science"
  },
  {
   "id": "agriculture",
-  "name": "Agriculture",
-  "full": "Agricultural Education / Agricultural Science & Education (B.Sc. Ed.)",
-  "faculty": "Faculty of Vocational & Technical Education",
-  "keys": [
-   "agricultural",
-   "agricultural-science",
-   "agriculture"
-  ]
+  "name": "Agriculture"
+ },
+ {
+  "id": "mathematics",
+  "name": "Mathematics"
+ },
+ {
+  "id": "biology",
+  "name": "Biology"
+ },
+ {
+  "id": "chemistry",
+  "name": "Chemistry"
+ },
+ {
+  "id": "english",
+  "name": "English"
  },
  {
   "id": "business",
-  "name": "Business",
-  "full": "Business Education (B.Sc. Ed.)",
-  "faculty": "Faculty of Vocational & Technical Education",
-  "keys": [
-   "business"
-  ]
- },
- {
-  "id": "home-economics",
-  "name": "Home Economics",
-  "full": "Home Economics & Education (B.Sc. Ed.)",
-  "faculty": "Faculty of Vocational & Technical Education",
-  "keys": [
-   "home-economics"
-  ]
- },
- {
-  "id": "technology",
-  "name": "Technology",
-  "full": "Technology Education (B.Tech. Ed. or similar)",
-  "faculty": "Faculty of Vocational & Technical Education",
-  "keys": [
-   "technology"
-  ]
- },
- {
-  "id": "social-studies-and-civic",
-  "name": "Social Studies and Civic",
-  "full": "Social Studies & Civic Education (B.Ed.)",
-  "faculty": "Additional / Related Programmes",
-  "keys": [
-   "social-studies-civic"
-  ]
- },
- {
-  "id": "economics",
-  "name": "Economics",
-  "full": "Economics Education (B.Sc. Ed. / Education & Economics)",
-  "faculty": "Additional / Related Programmes",
-  "keys": [
-   "economics"
-  ]
+  "name": "Business"
  },
  {
   "id": "political-science",
-  "name": "Political Science",
-  "full": "Political Science Education (B.Sc. Ed. / Education & Political Science)",
-  "faculty": "Additional / Related Programmes",
-  "keys": [
-   "political-science"
-  ]
- },
- {
-  "id": "entrepreneurship",
-  "name": "Entrepreneurship",
-  "full": "Entrepreneurship Education (B.Sc. Ed.)",
-  "faculty": "Additional / Related Programmes",
-  "keys": [
-   "entrepreneurship"
-  ]
- },
- {
-  "id": "sustainable-development",
-  "name": "Sustainable Development",
-  "full": "Sustainable Development Studies",
-  "faculty": "Additional / Related Programmes",
-  "keys": [
-   "sustainable-development",
-   "sustainable-development-studies"
-  ]
+  "name": "Political Science"
  }
 ]
