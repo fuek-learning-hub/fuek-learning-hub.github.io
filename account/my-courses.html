@@ -168,9 +168,10 @@ window.HUB_CONFIG = {
                 var depts = flags.filter(function (f) { return f.indexOf('dept=') === 0; })
                   .reduce(function (a, f) { return a.concat(f.slice(5).split('+')); }, []).filter(Boolean);
                 var code = ((flags.filter(function (f) { return f.indexOf('code=') === 0; })[0] || '').slice(5)).toUpperCase();
+                var nL = parseInt(((flags.filter(function (f) { return f.indexOf('lessons=') === 0; })[0] || '').slice(8)), 10) || 1;
                 if (!out.some(function (c) { return c.id === id; }))
                   out.push({ id: id, title: title, kind: kind, depts: depts, code: code, school: flags.indexOf('school') >= 0,
-                             total: 1, ready: 1, manual: true, url: '../manual/' + kind + '/' + id + (kind === 'pdf' ? '.pdf' : '.html') });
+                             total: nL, ready: nL, manual: true, url: '../manual/' + kind + '/' + id + (kind === 'pdf' ? '.pdf' : '.html') });
               });
               return out;
             });
