@@ -1,6 +1,6 @@
 # Pictures to add
 
-Waiting: **72** | Uploaded: **41** | Covers waiting: **22**
+Waiting: **72** | Uploaded: **41** | Covers waiting: **23**
 
 ## Course covers
 
@@ -356,6 +356,22 @@ Use exactly this text on the cover, spelled exactly as written, in large, bold, 
 - Main title at the top: "INTRODUCTION TO SOFTWARE ENGINEERING"
 - Subtitle under it, smaller: "Building Digital Solutions from Idea to Launch"
 The spine shows "INTRODUCTION TO SOFTWARE ENGINEERING" running vertically. Do not add any other text, author names, logos or watermarks.
+```
+
+### Introduction to Calculus
+
+Save as:
+```
+cover-introduction-to-calculus.jpg
+```
+Prompt:
+```
+Create a high-quality 3D mockup of a hardcover school textbook standing at a slight angle, showing the front cover and the spine, with a soft studio shadow on a plain light background (portrait orientation, 3:4).
+The front cover is a rich, colourful, detailed digital illustration in a friendly educational style, with a red colour palette, showing a lively scene built around: Limits and approaching values, Derivatives and slopes of curves, Integrals and area under curves, Graph of a function, Infinity symbol, Rate of change examples, Optimization problems, Chain rule illustration, Fundamental theorem of calculus, Tangent line to a curve.
+Use exactly this text on the cover, spelled exactly as written, in large, bold, clear capital letters:
+- Main title at the top: "INTRODUCTION TO CALCULUS"
+- Subtitle under it, smaller: "Discover Change, Motion, and Growth"
+The spine shows "INTRODUCTION TO CALCULUS" running vertically. Do not add any other text, author names, logos or watermarks.
 ```
 
 ## Introduction to Agriculture

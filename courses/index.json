@@ -356,26 +356,10 @@
   "id": "introduction-to-calculus",
   "title": "Introduction to Calculus",
   "total": 8,
-  "ready": 0,
+  "ready": 2,
   "theme": {
-   "hue": 241,
-   "code": "INTR"
-  },
-  "depts": [
-   "mathematics"
-  ],
-  "kind": "pdf",
-  "code": "",
-  "school": false
- },
- {
-  "id": "geometry",
-  "title": "Geometry",
-  "total": 1,
-  "ready": 1,
-  "theme": {
-   "hue": 241,
-   "code": "INTR"
+   "hue": 335,
+   "code": "CAL2"
   },
   "depts": [
    "mathematics"
