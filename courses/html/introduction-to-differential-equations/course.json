@@ -1,0 +1,54 @@
+{
+ "title": "Introduction to Differential Equations",
+ "lessons": [
+  {
+   "title": "Introduction to differential equations",
+   "focus": "what a differential equation is, order and degree, solutions and general solutions",
+   "file": null
+  },
+  {
+   "title": "Separable equations",
+   "focus": "separating variables, solving by integration, initial value problems",
+   "file": null
+  },
+  {
+   "title": "First-order linear equations",
+   "focus": "the standard form, the integrating factor method, solving linear equations",
+   "file": null
+  },
+  {
+   "title": "Exact equations",
+   "focus": "testing for exactness, finding the potential function, solving exact equations",
+   "file": null
+  },
+  {
+   "title": "Homogeneous equations",
+   "focus": "the substitution v = y/x, reducing to a separable equation, solving homogeneous equations",
+   "file": null
+  },
+  {
+   "title": "Second-order linear equations",
+   "focus": "the homogeneous form, the characteristic equation, distinct real roots",
+   "file": null
+  },
+  {
+   "title": "Repeated and complex roots",
+   "focus": "repeated roots, complex roots, the general solution in each case",
+   "file": null
+  },
+  {
+   "title": "Non-homogeneous equations",
+   "focus": "the method of undetermined coefficients, forming the particular solution, combining solutions",
+   "file": null
+  },
+  {
+   "title": "Applications",
+   "focus": "growth and decay, Newton's law of cooling, simple mechanical oscillations",
+   "file": null
+  }
+ ],
+ "theme": {
+  "hue": 60,
+  "code": "DIF"
+ }
+}
