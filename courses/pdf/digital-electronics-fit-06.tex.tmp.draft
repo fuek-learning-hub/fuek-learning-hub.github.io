@@ -1,0 +1,126 @@
+\lessonlabel{6}
+\section{Karnaugh Maps}
+
+\begin{note}
+\textbf{Learning outcomes.} By the end of this lesson you should be able to:
+\begin{itemize}
+  \item construct a Karnaugh map for a Boolean function with up to four variables;
+  \item recognise all admissible groups of 1's that obey the grouping rules;
+  \item form the largest essential groups and write the corresponding product terms;
+  \item combine the product terms into a minimal sum of products (SOP) expression;
+  \item extend the same techniques to functions that have five or six variables.
+\end{itemize}
+\end{note}
+
+\subsection{Grouping cells}
+
+A \term{group} (also called an \term{implicant}) is a rectangle of 1's on the Karnaugh map whose size is a power of two: 1, 2, 4, 8 ... cells. Groups may wrap around the left right or top bottom edges of the map. Each group must be as large as possible because a larger group eliminates more variables from the product term. Overlapping groups are allowed when they help to reduce the total number of literals.
+
+The basic rules for forming groups are:
+
+\begin{itemize}
+  \item The number of cells in a group must be 1, 2, 4, 8 ... (a power of two).
+  \item All cells in a group must contain a 1 (or a don't care that is being used as a 1).
+  \item Cells in a group must be adjacent; adjacency means they differ in only one variable.
+  \item Groups may wrap around the edges of the map.
+  \item A cell may belong to more than one group if this leads to a simpler overall expression.
+\end{itemize}
+
+\begin{example}
+Consider the three variable function $F(A,B,C)=\sum m(1,2,3,5,7)$. Its Karnaugh map is
+
+\[
+\begin{array}{c|cccc}
+      & BC=00 & BC=01 & BC=11 & BC=10 \\ \hline
+A=0 & 0 & 1 & 1 & 1 \\
+A=1 & 0 & 1 & 1 & 0 \\
+\end{array}
+\]
+
+Possible groups:
+\begin{itemize}
+  \item A four cell group covering columns $BC=01$ and $BC=11$ (both rows). This group eliminates $A$ and $C$, leaving the literal $B$.
+  \item A two cell group in the top row, columns $BC=10$ and $BC=11$. This group eliminates $C$, leaving the term $A\bar B$.
+  \item A wrap around two cell group formed by the cells at $(A=0,BC=01)$ and $(A=1,BC=01)$. This group eliminates $B$ and $C$, leaving the term $\bar C$.
+\end{itemize}
+\end{example}
+
+\subsection{Minimal sum of products expressions}
+
+For each group, write a product term that contains only the variables whose value is the same for all cells in the group. If a variable changes within the group, it is omitted. Use the complemented form when the variable is 0 in the group. The minimal SOP is the OR of all product terms obtained from the essential groups. Overlapping groups are permitted when they reduce the total number of literals.
+
+\begin{example}
+Using the groups from the previous example:
+
+\begin{itemize}
+  \item The four cell group (columns \$01$ and \$11$) gives the term $B$ because $B=1$ for all cells, while $A$ and $C$ vary.
+  \item The two cell top row group gives the term $A\bar B$ because $A=1$ and $B=0$ for both cells, while $C$ varies.
+\end{itemize}
+The minimal SOP is therefore
+
+\[
+F = B + A\bar B .
+\]
+
+A quick algebraic check shows that $B + A\bar B = A + B$, which matches the original minterm list.
+\end{example}
+
+\subsection{Simplifying maps with more than four variables}
+
+When a function has five or six variables, the Karnaugh map is built from two or four three dimensional layers. Each layer is a standard four variable map; the layers are labelled by the extra variable(s). Grouping rules are identical, but groups may also span across layers. A group that extends into a second layer still must contain a power of two number of cells.
+
+\begin{example}
+Simplify the five variable function $P(A,B,C,D,E)=\sum m(3,7,11,15,19,23,27,31)$.  
+Create two four variable maps: one for $E=0$ and one for $E=1$.
+
+Map for $E=0$:
+\[
+\begin{array}{c|cccc}
+      & CD=00 & CD=01 & CD=11 & CD=10 \\ \hline
+AB=00 & 0 & 0 & 0 & 0 \\
+AB=01 & 0 & 0 & 0 & 0 \\
+AB=11 & 0 & 0 & 0 & 0 \\
+AB=10 & 0 & 0 & 0 & 0 \\
+\end{array}
+\]
+
+Map for $E=1$:
+\[
+\begin{array}{c|cccc}
+      & CD=00 & CD=01 & CD=11 & CD=10 \\ \hline
+AB=00 & 0 & 0 & 0 & 0 \\
+AB=01 & 1 & 1 & 1 & 1 \\
+AB=11 & 1 & 1 & 1 & 1 \\
+AB=10 & 0 & 0 & 0 & 0 \\
+\end{array}
+\]
+
+All eight 1's lie in the two middle rows of the $E=1$ layer. They form a four cell vertical group in column $CD=01$ and a four cell vertical group in column $CD=11$. Each group eliminates $A$ and $D$, leaving the terms $B\bar C E$ and $B C E$ respectively. Combining them gives $B E$. Thus the minimal SOP for the five variable function is
+
+\[
+P = B E .
+\]
+
+The example shows that even with extra variables, the same grouping principles apply; the extra variable simply determines which layer the groups occupy.
+\end{example}
+
+\begin{keytest}
+\textbf{Key test.} Given a Karnaugh map (with or without don't care cells), list every admissible group whose size is a power of two, select the largest essential groups (using don't care cells when helpful), write the product term for each selected group, and combine them into a minimal sum of products expression. Verify that the expression covers all required minterms and does not rely on don't care cells.
+\end{keytest}
+
+\subsection{Key terms}
+
+\begin{tabular}{@{}p{3.6cm}p{10.4cm}@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+Karnaugh map & A grid that places minterms so that adjacent cells differ in only one variable. \\
+Group (implicant) & A rectangle of \$2^{n}$ adjacent 1's on the map; used to simplify Boolean expressions. \\
+Prime implicant & A group that cannot be enlarged without including a 0 cell. \\
+Essential prime implicant & A prime implicant that covers a 1 not covered by any other implicant; must appear in any minimal expression. \\
+Sum of products (SOP) & A Boolean expression formed by OR ing AND terms; each term is a product of literals. \\
+Don't care condition & A minterm for which the function output may be either 0 or 1; can be used to enlarge groups but does not appear in the final expression. \\
+Wrap around & The property that the leftmost and rightmost columns (or top and bottom rows) are considered adjacent, allowing groups to cross the map border. \\
+Layer (in multi variable maps) & One of several four variable maps that together represent functions with five or six variables; groups may span across layers. \\
+\bottomrule
+\end{tabular}
