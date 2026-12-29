@@ -186,8 +186,92 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
 
+  writer7:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    container:
+      image: ghcr.io/fuek-learning-hub/learning-hub-tools:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python generate.py
+        env:
+          JOB: writer7
+          MAX_MINUTES: "50"
+          GROQ_API_KEY: ""
+          GEMINI_API_KEY: ${{ secrets.GEMINI_WRITER7 }}
+          GEMINI_MODELS: gemini-helium
+      - if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "course-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add courses
+          git diff --staged --quiet || git commit -m "Writer 7: lessons"
+          for i in $(seq 1 8); do
+            if git pull --rebase -X theirs origin main && git push; then break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 20 + 5))
+          done
+
+  writer8:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    container:
+      image: ghcr.io/fuek-learning-hub/learning-hub-tools:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python generate.py
+        env:
+          JOB: writer8
+          MAX_MINUTES: "50"
+          GROQ_API_KEY: ""
+          GEMINI_API_KEY: ${{ secrets.GEMINI_WRITER8 }}
+          GEMINI_MODELS: gemini-helium
+      - if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "course-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add courses
+          git diff --staged --quiet || git commit -m "Writer 8: lessons"
+          for i in $(seq 1 8); do
+            if git pull --rebase -X theirs origin main && git push; then break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 20 + 5))
+          done
+
+  writer9:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    container:
+      image: ghcr.io/fuek-learning-hub/learning-hub-tools:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python generate.py
+        env:
+          JOB: writer9
+          MAX_MINUTES: "50"
+          GROQ_API_KEY: ""
+          GEMINI_API_KEY: ${{ secrets.GEMINI_WRITER9 }}
+          GEMINI_MODELS: gemini-helium
+      - if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "course-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add courses
+          git diff --staged --quiet || git commit -m "Writer 9: lessons"
+          for i in $(seq 1 8); do
+            if git pull --rebase -X theirs origin main && git push; then break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 20 + 5))
+          done
+
   combine:
-    needs: [setup, writer1, writer2, writer3, writer4, writer5, writer6]
+    needs: [setup, writer1, writer2, writer3, writer4, writer5, writer6, writer7, writer8, writer9]
     if: always() && needs.setup.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
