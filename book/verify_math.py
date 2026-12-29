@@ -48,7 +48,8 @@ def same(a, b):
 ALLOWED = dict(sp=sp, Matrix=Matrix, Rational=Rational, det=det, sqrt=sqrt, pi=pi, E=E, I=I,
                simplify=simplify, factor=factor, expand=expand, diff=diff, integrate=integrate,
                solve=solve, Symbol=Symbol, symbols=symbols, Eq=Eq, oo=oo, limit=limit, log=log,
-               exp=exp, sin=sin, cos=cos, tan=tan, factorial=factorial, binomial=binomial, Lin=Lin)
+               exp=exp, sin=sin, cos=cos, tan=tan, factorial=factorial, binomial=binomial, Lin=Lin,
+               x=Symbol('x'), y=Symbol('y'), z=Symbol('z'), t=Symbol('t'), n=Symbol('n'), a=Symbol('a'), b=Symbol('b'), k=Symbol('k'))
 
 out = []
 for item in json.loads(sys.stdin.read()):
