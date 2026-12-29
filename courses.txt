@@ -26,3 +26,4 @@ Introduction to Political Science [dept=political-science] [images=2] [job=write
 Introduction to Business Law [dept=business] [images=2] [job=writer4]
 Linear Algebra [dept=mathematics] [maths] [images=4] [job=writer5] 
 Introduction to Software Engineering [dept=computer-science] [images=3] [job=writer6] [school] [code=13C]
+Introduction to Differential Equations [maths] [job=writer7] [dept=mathematics] [images=0]
