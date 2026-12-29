@@ -170,7 +170,8 @@ async function loadManual(){
     const depts=[...new Set(flags.filter(f=>f.startsWith('dept=')).flatMap(f=>f.slice(5).split('+')).map(x=>x.trim()).filter(Boolean).map(canon).filter(Boolean))];
     const code=(flags.find(f=>f.startsWith('code='))||'').slice(5).toUpperCase();
     const school=flags.includes('school');
-    out.push({id,title,total:1,ready:1,theme:{hue:[...title].reduce((a,c)=>a+c.charCodeAt(0),0)%360,code:title.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)},
+    const nL=parseInt((flags.find(f=>f.startsWith('lessons='))||'').slice(8),10)||1;
+    out.push({id,title,total:nL,ready:nL,theme:{hue:[...title].reduce((a,c)=>a+c.charCodeAt(0),0)%360,code:title.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)},
       depts:depts.length?depts:['general'],kind:fmt,manual:true,url:url+'?v='+Date.now(),code,school});
   }
   return out;
