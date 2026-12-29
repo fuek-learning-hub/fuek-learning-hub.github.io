@@ -1,6 +1,6 @@
 # Pictures to add
 
-Waiting: **73** | Uploaded: **41** | Covers waiting: **22**
+Waiting: **73** | Uploaded: **41** | Covers waiting: **23**
 
 ## Course covers
 
@@ -356,6 +356,21 @@ Use exactly this text on the cover, spelled exactly as written, in large, bold, 
 - Main title at the top: "INTRODUCTION TO SOFTWARE ENGINEERING"
 - Subtitle under it, smaller: "Building Digital Solutions from Idea to Launch"
 The spine shows "INTRODUCTION TO SOFTWARE ENGINEERING" running vertically. Do not add any other text, author names, logos or watermarks.
+```
+
+### Introduction to Differential Equations
+
+Save as:
+```
+cover-introduction-to-differential-equations.jpg
+```
+Prompt:
+```
+Create a high-quality 3D mockup of a hardcover school textbook standing at a slight angle, showing the front cover and the spine, with a soft studio shadow on a plain light background (portrait orientation, 3:4).
+The front cover is a rich, colourful, detailed digital illustration in a friendly educational style, with a golden yellow colour palette, showing a lively scene built around: a few simple, recognisable symbols of the subject.
+Use exactly this text on the cover, spelled exactly as written, in large, bold, clear capital letters:
+- Main title at the top: "INTRODUCTION TO DIFFERENTIAL EQUATIONS"
+The spine shows "INTRODUCTION TO DIFFERENTIAL EQUATIONS" running vertically. Do not add any other text, author names, logos or watermarks.
 ```
 
 ## Introduction to Agriculture
