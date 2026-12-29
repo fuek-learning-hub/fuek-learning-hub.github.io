@@ -162,7 +162,8 @@ function loadManualCourses() {
         var url = '../manual/' + kind + '/' + id + (kind === 'pdf' ? '.pdf' : '.html');
         var depts = flags.filter(function (f) { return f.indexOf('dept=') === 0; }).reduce(function (a, f) { return a.concat(f.slice(5).split('+')); }, []).filter(Boolean);
         var code = ((flags.filter(function (f) { return f.indexOf('code=') === 0; })[0] || '').slice(5)).toUpperCase();
-        var item = { id: id, title: title, depts: depts.length ? depts : ['general'], ready: 1, total: 1, lessons: [],
+        var nL = parseInt(((flags.filter(function (f) { return f.indexOf('lessons=') === 0; })[0] || '').slice(8)), 10) || 1;
+        var item = { id: id, title: title, depts: depts.length ? depts : ['general'], ready: nL, total: nL, lessons: [],
                      kind: kind, url: url, code: code, school: flags.indexOf('school') >= 0, manual: true };
         jobs.push(fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.ok ? item : null; }).catch(function () { return null; }));
       });
