@@ -1,5 +1,13 @@
 [
  {
+  "id": "2026-12-29-c8fe3e68",
+  "date": "2026-12-29",
+  "kind": "course",
+  "title": "New course: Introduction to Differential Equations",
+  "text": "9 lessons. Open the course to start learning.",
+  "file": "2026-12-29-c8fe3e68.svg"
+ },
+ {
   "id": "2026-12-29-703c1530",
   "date": "2026-12-29",
   "kind": "lesson",

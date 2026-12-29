@@ -367,5 +367,21 @@
   "kind": "html",
   "code": "",
   "school": false
+ },
+ {
+  "id": "geometry",
+  "title": "Geometry",
+  "total": 1,
+  "ready": 1,
+  "theme": {
+   "hue": 187,
+   "code": "INTR"
+  },
+  "depts": [
+   "mathematics"
+  ],
+  "kind": "html",
+  "code": "",
+  "school": false
  }
 ]
