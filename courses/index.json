@@ -351,21 +351,5 @@
   "kind": "pdf",
   "code": "13C",
   "school": true
- },
- {
-  "id": "introduction-to-calculus",
-  "title": "Introduction to Calculus",
-  "total": 8,
-  "ready": 4,
-  "theme": {
-   "hue": 335,
-   "code": "CAL2"
-  },
-  "depts": [
-   "mathematics"
-  ],
-  "kind": "pdf",
-  "code": "",
-  "school": false
  }
 ]
