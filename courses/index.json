@@ -356,7 +356,7 @@
   "id": "introduction-to-calculus",
   "title": "Introduction to Calculus",
   "total": 8,
-  "ready": 2,
+  "ready": 4,
   "theme": {
    "hue": 335,
    "code": "CAL2"
@@ -367,36 +367,5 @@
   "kind": "pdf",
   "code": "",
   "school": false
- },
- {
-  "id": "geometry",
-  "title": "Geometry",
-  "total": 1,
-  "ready": 1,
-  "theme": {
-   "hue": 124,
-   "code": "GEOM"
-  },
-  "depts": [
-   "mathematics"
-  ],
-  "kind": "pdf",
-  "manual": true
- },
- {
-  "id": "motion",
-  "title": "Motion",
-  "total": 1,
-  "ready": 1,
-  "theme": {
-   "hue": 270,
-   "code": "MOTI"
-  },
-  "depts": [
-   "physics"
-  ],
-  "kind": "html",
-  "manual": true,
-  "url": "courses/manual/motion.html"
  }
 ]
