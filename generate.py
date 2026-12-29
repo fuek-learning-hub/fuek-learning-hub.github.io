@@ -26,8 +26,10 @@ def names(*envs, default=""):
 
 KEYS = names("GROQ_API_KEYS", "GROQ_API_KEY")
 MODELS = names("MODELS", "MODEL", default="openai/gpt-oss-120b")
-if not KEYS:
-    sys.exit("No Groq key found. Add the GROQ_API_KEY secret.")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()  # maths writers 7-9 use their own Gemini key
+GEMINI_MODELS = names("GEMINI_MODELS", default="gemini-helium")
+if not KEYS and not GEMINI_KEY:
+    sys.exit("No AI key found. Add a GROQ_API_KEY or GEMINI_API_KEY secret.")
 dead = set()
 COOL = {}  # slot -> time it may be used again after a slow reply (short pause, not a permanent block)
 BUDGET = int(os.environ.get("TOKEN_BUDGET", "1000000"))
@@ -38,8 +40,10 @@ URL = "https://api.groq.com/openai/v1/chat/completions"
 NV_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 NV_KEY = os.environ.get("NVIDIA_API_KEY", "").strip()  # fallback when every Groq slot has hit its daily limit
 NV_MODELS = names("NVIDIA_MODELS", default="mistralai/mistral-large-2-instruct google/gemma-4-31b-it moonshotai/kimi-k2.6")
-URLS = {"groq": URL, "nvidia": NV_URL}
-SLOTS = [("groq", m, k) for m in MODELS for k in KEYS]  # tried in order; a slot is dropped when its daily limit is hit
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+URLS = {"groq": URL, "nvidia": NV_URL, "gemini": GEMINI_URL}
+SLOTS = [("gemini", m, GEMINI_KEY) for m in GEMINI_MODELS] if GEMINI_KEY else []  # maths writers: Gemini first
+SLOTS += [("groq", m, k) for m in MODELS for k in KEYS]  # tried in order; a slot is dropped when its daily limit is hit
 if NV_KEY:
     SLOTS += [("nvidia", m, NV_KEY) for m in NV_MODELS]  # used only after every Groq slot is used up
 
@@ -175,6 +179,15 @@ def glitchy(t):
 
 
 def delete_course(cid):
+    for p in (f"courses/pdf/{cid}.json", f"courses/pdf/{cid}.pdf", f"courses/summaries/{cid}.pdf"):
+        if os.path.exists(p):
+            os.remove(p)
+            note("Deleted " + p)
+    st = load("courses/summaries/state.json", None)
+    if isinstance(st, dict) and cid in st:
+        del st[cid]
+        save("courses/summaries/state.json", st)
+        note("Removed " + cid + " from the summary list")
     if os.path.isdir(f"courses/html/{cid}"):
         shutil.rmtree(f"courses/html/{cid}")
         note(f"Deleted course {cid} and its lessons")
@@ -1434,6 +1447,17 @@ def _write_json(p, d):
 
 # Writer jobs (JOB=writer1, writer2, ...) only write their own courses. The shared files
 # (index, departments, knowledge, report, image list) are written by the setup and combine jobs.
+HANDOFF_NEXT = {"writer7": "writer8", "writer8": "writer9", "writer9": "writer7"}  # where a course goes when its writer runs out
+HANDOFF_FILE = "courses/handoff.json"
+HANDOFF = json.load(open(HANDOFF_FILE, encoding="utf-8")) if os.path.exists(HANDOFF_FILE) else {}
+CURRENT = [""]  # the course being worked on now
+def owner_of(cid, flags):
+    """Which writer job owns a course: a handoff note wins over the job= tag in courses.txt."""
+    return HANDOFF.get(cid) or next((f[4:] for f in flags if f.startswith("job=")), "")
+def save_handoff():
+    os.makedirs("courses", exist_ok=True)
+    with open(HANDOFF_FILE, "w", encoding="utf-8") as f:
+        json.dump(HANDOFF, f, indent=1)
 THIS_JOB = os.environ.get("JOB", "").strip()  # set per workflow job: writer1, writer2, writer3, none
 SHARED_WRITES = not THIS_JOB.startswith("writer")
 PDF_WRITERS = {"writer4", "writer5", "writer6"}  # writers 1-3 build HTML courses, writers 4-6 build PDF books
@@ -1516,71 +1540,22 @@ def save(p, d):
     json.dump(d, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 
-def dkey(t):
-    """Matching key for a department name: ignores capitals, spaces, '&', brackets and the words Education/and/of/the."""
-    t = re.sub(r"\([^)]*\)", " ", str(t).lower().replace("&", " and "))
-    skip = {"education", "and", "of", "the"}
-    return "-".join(w for w in re.split(r"[^a-z0-9]+", t) if w and w not in skip)
-
-
-_DEPTS = None
-
-
-def school_departments():
-    """departments.txt as [{id, name, full, faculty, keys}]. '## Faculty' lines group the departments under them;
-    a line is 'Short name | Full official name (degree)'. Course tags may use the short or the full name."""
-    global _DEPTS
-    if _DEPTS is not None:
-        return _DEPTS
-    out, faculty = [], ""
-    if os.path.exists("departments.txt"):
-        for raw in open("departments.txt", encoding="utf-8"):
-            line = raw.strip()
-            if line.startswith("##"):
-                faculty = line.lstrip("#").strip()
-                continue
-            if not line or line.startswith("#"):
-                continue
-            name, _, full = line.partition("|")
-            name, full = name.strip(), full.strip()
-            did = slug(name)
-            if not did or did == "general" or any(d["id"] == did for d in out):
-                continue
-            keys = [dkey(name)] + [dkey(p) for p in re.sub(r"\([^)]*\)", " ", full).split("/")]
-            for part in re.findall(r"\(([^)]*)\)", full):
-                keys += [dkey(p) for p in part.split("/") if "&" in p]
-            out.append({"id": did, "name": name, "full": full or name, "faculty": faculty,
-                        "keys": sorted({k for k in keys if k})})
-    _DEPTS = out
-    return out
-
-
-def resolve_dept(x):
-    k = dkey(x)
-    for d in school_departments():
-        if k in d["keys"]:
-            return d["id"]
-    return slug(x)
-
-
 def depts_of(flags):
     d = next((f[5:].split("+") for f in flags if f.startswith("dept=")), [])
-    return sorted({resolve_dept(x) for x in d if slug(x)}) or ["general"]
+    return sorted({slug(x) for x in d if slug(x)}) or ["general"]
 
 
 def write_departments(entries):
-    """courses/departments.json: every department in departments.txt (even with no courses yet),
-    plus any other department a course tag mentions."""
-    out = [dict(d) for d in school_departments()]
-    known = {d["id"] for d in out}
+    """courses/departments.json from departments.txt, plus any department a course tag mentions."""
+    names = [l.strip() for l in open("departments.txt", encoding="utf-8")
+             if l.strip() and not l.lstrip().startswith("#")] if os.path.exists("departments.txt") else []
+    out = {slug(n): n for n in names if slug(n) and slug(n) != "general"}
     for _, _, flags in entries:
         for d in depts_of(flags):
-            if d != "general" and d not in known:
-                known.add(d)
-                nm = d.replace("-", " ").title()
-                out.append({"id": d, "name": nm, "full": nm, "faculty": "Other", "keys": [dkey(d)]})
+            if d != "general" and d not in out:
+                out[d] = d.replace("-", " ").title()
     if SHARED_WRITES:
-        save("courses/departments.json", out)
+        save("courses/departments.json", [{"id": k, "name": v} for k, v in out.items()])
 
 
 def write_knowledge(entries):
@@ -1652,13 +1627,17 @@ def main():
         note("Cloudflare drawing: " + ("ON" if CF_ENABLED else "OFF - pictures and covers come from your uploads"))
         this_job = os.environ.get("JOB", "").strip()  # set per workflow job, e.g. writer1 or nvidia
         for title, notes, flags in entries:
-            course_job = next((f[4:] for f in flags if f.startswith("job=")), "")
+            cid = slug(title)
+            course_job = owner_of(cid, flags)
             if this_job and course_job != this_job:
                 continue  # another job writes this course
+            if this_job and cid in HANDOFF:
+                HANDOFF.pop(cid, None)  # this writer now owns it, so the note is done
+                save_handoff()
+            CURRENT[0] = cid
             if "delete" in flags:
-                delete_course(slug(title))
+                delete_course(cid)
                 continue
-            cid = slug(title)
             if format_of(flags) == "pdf":
                 PDF_COURSES.add(cid)  # before anything is loaded, so its data goes to courses/pdf/
             cpath = f"courses/html/{cid}/course.json"
@@ -1737,6 +1716,10 @@ def main():
                 build_pdf(cid, title, [l.get("data") for l in done.get("lessons", [])], f"courses/pdf/{cid}.pdf")
                 print("Wrote PDF book courses/pdf/" + cid + ".pdf")
     except (DailyLimit, Stop) as e:
+        if isinstance(e, DailyLimit) and THIS_JOB in HANDOFF_NEXT and CURRENT[0]:
+            HANDOFF[CURRENT[0]] = HANDOFF_NEXT[THIS_JOB]
+            save_handoff()
+            print("Daily limit reached - passing", CURRENT[0], "on to", HANDOFF_NEXT[THIS_JOB])
         STATS["stop"] = str(e)
         print(e, "- it will continue on the next run.")
     finally:
@@ -1780,7 +1763,7 @@ def main():
         except Exception as e:
             print("Study index stopped:", e)
         # covers and picture ideas are planned only for the courses this job writes
-        mine = [e for e in entries if THIS_JOB and next((f[4:] for f in e[2] if f.startswith("job=")), "") == THIS_JOB]
+        mine = [e for e in entries if THIS_JOB and owner_of(slug(e[0]), e[2]) == THIS_JOB]
         try:
             make_pictures(mine)
         except Exception as e:
